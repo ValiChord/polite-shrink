@@ -68,6 +68,11 @@ class OnOff(V7S):
     def _is_on(self, a):
         return self.online.get(a.aid, True)
 
+    def _serves(self, a):
+        """Can peers read from this node right now? (Overridden in
+        onoff_return.py, where a returning node is shunned for a while.)"""
+        return self._is_on(a)
+
     def _visible(self, a):
         return self._is_on(a) or self.t - self.off_since[a.aid] < self.forget
 
@@ -123,7 +128,7 @@ class OnOff(V7S):
                 if a.alive:
                     s, e = block(a.home, a.level, self.cfg.log2s)
                     all_cov[s:e] += 1
-                    if self._is_on(a):
+                    if self._serves(a):
                         on_cov[s:e] += 1
             u = int((on_cov == 0).sum())
             self.unavail += u
