@@ -82,3 +82,8 @@ still unexplained in the simulator.
 
 Real code: sharding_scale.rs now prints final sizes in id order (IDS line);
 results in ../k2_scale_ids.log in the project folder.
+
+Real code, 6 default runs (N 50, R 3; k2_scale_ids.log): final size vs id
+order rho +0.19, +0.00, +0.03, -0.09, +0.07, +0.01. No id effect, matching
+the corrected simulator result. Busiest 10%: 30, 40, 75, 36, 35, 41%; the
+75% run has id rho +0.03.
