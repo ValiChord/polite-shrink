@@ -100,7 +100,7 @@ class V7Mixin:
         # a real loss (deaths, a split), not drift; repair at once, as V6
         # does, and keep coordination for single-copy gaps.
         if self.arm.urgent or self.arm.critical:
-            ws, we = sibling_half(a.home, a.level, self.cfg.log2s)
+            ws, we = getattr(a, "repair_range", None) or sibling_half(a.home, a.level, self.cfg.log2s)
             eff = (_cov[ws:we] - _icov[ws:we]).astype(np.int32)
             limit = self.cfg.redundancy - 2 if self.arm.urgent else 1
             if int(eff.min()) <= limit:
@@ -108,7 +108,7 @@ class V7Mixin:
                 return super()._start_grow(a)
         if a.aid in self.gint:
             return
-        ws, we = sibling_half(a.home, a.level, self.cfg.log2s)
+        ws, we = getattr(a, "repair_range", None) or sibling_half(a.home, a.level, self.cfg.log2s)
         self.gint[a.aid] = (self.t + self.cfg.intent_delay, ws, we)
         a.grow_acc = a.shrink_acc = 0
         a.intent_at = -1             # a pending shrink is abandoned
