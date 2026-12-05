@@ -128,7 +128,7 @@ class V7Mixin:
             lo, hi = max(ws, s2), min(we, e2)
             if lo < hi:
                 allg[lo - ws:hi - ws] += 1
-                if aid2 < a.aid:
+                if self._outranks(aid2, a.aid):
                     lower[lo - ws:hi - ws] += 1
         # The small-network clamp (hold everything below clamp_min_peers) is a
         # safety rule, not a repair: it bypasses the band.
@@ -168,7 +168,7 @@ class V7Mixin:
         if int(lvl[a.aid]) >= a.level:
             eff -= 1
         for aid2, s2, e2 in ilist:
-            if aid2 < a.aid:
+            if self._outranks(aid2, a.aid):
                 lo, hi = max(vs, s2), min(ve, e2)
                 if lo < hi:
                     eff[lo - vs:hi - vs] -= 1
@@ -192,7 +192,7 @@ class V7Mixin:
             lo, hi = max(vs, s2), min(ve, e2)
             if lo < hi:
                 eff[lo - vs:hi - vs] -= 1
-                if aid2 < a.aid:
+                if self._outranks(aid2, a.aid):
                     low[lo - vs:hi - vs] -= 1
                 else:
                     higher = True
