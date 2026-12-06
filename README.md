@@ -20,6 +20,50 @@ date.
 > take a sector below R and always makes progress, and it finds by itself the
 > cascade that breaks the older rule.
 
+## The two leading candidates: V6+V4 and V7+V4
+
+Both shrink by V6's rule (below). Both add **V4**, an expanding-ring repair:
+if part of the data is short of copies and no nearby node is allowed to grow
+into it, nodes further out step in, nearest first. Without it a range could
+stay short after a large die-off (on the kitsune2 code: V7, 50 nodes, 40%
+killed at once, 2 of 6 runs stuck below target). They differ in how nodes
+**grow**:
+
+- **V6+V4**: growth is not coordinated. Every node that sees a short range
+  grows on its own.
+- **V7+V4**: growth is coordinated too. A node announces the range it means to
+  take, waits, and stands down if a lower-ID node is already taking it. A
+  range down to one copy or none is still repaired at once.
+
+| | V6+V4 | V7+V4 |
+|---|---|---|
+| **Strengths** | Stores far more than the target, so a sudden die-off rarely takes every copy of a range at once: no data lost in 24 storm runs at R = 5 in simulation. Less time below target in the churn test on the code (below). Settles better after a network split heals. The V6 decision code has an exhaustive model check in Rust. | Under half V6's storage and a fifth of its data transfer in simulation, with R one above the minimum. Copies about half as much data as V6+V4 in the churn test on the code. Spreads storage more evenly in simulation: the busiest 10% of nodes hold 35% of the data, against 69% under V6. Faster start-up. |
+| **Weaknesses** | Its safety margin comes from storing far more than R (12–29 copies per range against a target of 5). That costs storage and bandwidth, and the margin is not something you set. Copies more data under churn. | Lean storage means a die-off can kill every copy of a range at once: 2 of 24 storm runs lost data at R = 5 in simulation. So it needs R set one above the minimum (no loss in 24 runs at R = 6, which still allows a true rate up to about 14%). More time below target in the churn test on the code. No exhaustive model check of its decision code in Rust. |
+| **On the fork** | V6 is the default; turn on `expanding_repair` for V4 | turn on `coordinated_growth` and `expanding_repair` |
+
+Simulation figures are from [reports/REPORT_v7.md](reports/REPORT_v7.md) and were measured without V4; V4 changes what happens after a die-off, not how much is stored day to day ([results/repair_v7.md](results/repair_v7.md)).
+
+**Churn test on the kitsune2 code** (50 nodes, R = 5, 10 minutes of nodes
+leaving and returning, about a quarter offline at a time, plus one burst
+outage; [`sharding_churn.rs`](https://github.com/topeuph-ai/kitsune2/blob/feat/sharding-v6/crates/gossip/tests/sharding_churn.rs)).
+No data was lost or unreachable in any run.
+
+| | V6+V4 | V7+V4 |
+|---|---|---|
+| time below target (sector-seconds) | 920 | 3,616 / 8,832 |
+| sectors copied | 29.5k | 14.4k / 15.1k |
+| mean stored (sectors; floor 2,560) | 9.3k | 6.9k / 7.1k |
+
+Two seeds each; one V6+V4 run was invalid (the test started churn before the
+network had settled; the test is now fixed). More seeds are planned before
+choosing between the two.
+
+**Open for both:** under churn, nodes keep "unresponsive" marks on peers
+that are back, sometimes for 10–14 peers; a node that sees no peers holds
+everything; copying sometimes stalls; starting from zero storage, a node that
+stays up but loses its network, and runs over 50 nodes on the code are not yet
+tested.
+
 ## The rule: V6, "patient lowest"
 
 1. **Announce** that you intend to drop a range, unless a lower-ID node is
@@ -47,15 +91,11 @@ what backs each claim are on one page: **[SPEC_V6.md](SPEC_V6.md)**.
   [the review](https://github.com/tlaplus/Examples/pull/243), merged 22 October 2026).
 - **Not merged upstream.** It is offered to the kitsune2 maintainers on
   [#160](https://github.com/holochain/kitsune2/issues/160).
-- **Next: V7**, which adds a ceiling so that growing is coordinated as well as
-  shrinking. In simulation and TLA+ it keeps everything V6 does at under half
-  the storage, and fixes a start-up slowdown found in V6. On the fork
-  ([`feat/sharding-v7`](https://github.com/topeuph-ai/kitsune2/tree/feat/sharding-v7))
-  it has passed every test V6 passed, including a one-hour chaos soak and
-  planted bugs; coordinated growth is off by default there until that is
-  decided. Building it found a gap V6 shares (deaths in the range a node would
-  grow into could go unnoticed for up to ~20 minutes), now fixed. See
-  [reports/REPORT_v7.md](reports/REPORT_v7.md).
+- **V7 and V4 are on the same branch**, merged from the V7 work, each behind
+  its own switch, both off by default. V7 adds a ceiling so that growing is
+  coordinated as well as shrinking; V4 is the repair described above. See
+  [reports/REPORT_v7.md](reports/REPORT_v7.md) and
+  [results/repair_v7.md](results/repair_v7.md).
 
 ## Try it
 
