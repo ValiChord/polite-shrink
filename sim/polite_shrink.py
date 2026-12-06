@@ -254,10 +254,22 @@ class Sim:
         vs, ve = vacate_half(a.home, a.level, self.cfg.log2s)
         return self._lower_racer(a, ilist, vs, ve)
 
-    @staticmethod
-    def _lower_racer(a: Agent, ilist, vs: int, ve: int) -> bool:
-        """Is a lower-id intender racing me for any sector in [vs, ve)?"""
-        return any(aid2 < a.aid and max(vs, s2) < min(ve, e2)
+    def _outranks(self, x: int, y: int) -> bool:
+        """Tie-break order: does agent x go before agent y? Default: lower id
+        first, as kitsune2 does. With `rank_period` > 0 (set on the sim), the
+        order is reshuffled every `rank_period` ticks (a hash of id and
+        round), so no agent is always last. Safety never reads the order
+        (the patient re-check counts every racer as gone); it only decides
+        who goes first. pileup_log.py, December 2026."""
+        P = getattr(self, "rank_period", 0)
+        if not P:
+            return x < y
+        r = self.t // P
+        return (hash((x, r, self.cfg.seed)), x) < (hash((y, r, self.cfg.seed)), y)
+
+    def _lower_racer(self, a: Agent, ilist, vs: int, ve: int) -> bool:
+        """Is a lower-id (higher-ranked) intender racing me in [vs, ve)?"""
+        return any(self._outranks(aid2, a.aid) and max(vs, s2) < min(ve, e2)
                    for aid2, s2, e2 in ilist)
 
     def _agentinfo_for(self, a: Agent) -> bool:
@@ -428,7 +440,7 @@ class Sim:
                 lo, hi = max(vs, s2), min(ve, e2)
                 if lo < hi:
                     eff[lo - vs:hi - vs] -= 1   # every racer counts as gone
-                    if aid2 > a.aid:
+                    if self._outranks(a.aid, aid2):
                         higher = True
             go = bool(eff.min() >= cfg.redundancy)
             if (not go and higher
@@ -437,7 +449,7 @@ class Sim:
                 return
         else:
             for aid2, s2, e2 in ilist:
-                if aid2 < a.aid:                # only lower ids outrank me
+                if self._outranks(aid2, a.aid):  # only lower ids outrank me
                     lo, hi = max(vs, s2), min(ve, e2)
                     if lo < hi:
                         eff[lo - vs:hi - vs] -= 1
