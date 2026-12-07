@@ -38,7 +38,7 @@ killed at once, 2 of 6 runs stuck below target). They differ in how nodes
 | | V6+V4 | V7+V4 |
 |---|---|---|
 | **Strengths** | Stores far more than the target, so a sudden die-off rarely takes every copy of a range at once: no data lost in 24 storm runs at R = 5 in simulation. Less time below target in the churn test on the code (below). Settles better after a network split heals. The V6 decision code has an exhaustive model check in Rust. | Under half V6's storage and a fifth of its data transfer in simulation, with R one above the minimum. Copies about half as much data as V6+V4 in the churn test on the code. Spreads storage more evenly in simulation: the busiest 10% of nodes hold 35% of the data, against 69% under V6. Faster start-up. |
-| **Weaknesses** | Its safety margin comes from storing far more than R (12–29 copies per range against a target of 5). That costs storage and bandwidth, and the margin is not something you set. Copies more data under churn. | Lean storage means a die-off can kill every copy of a range at once: 2 of 24 storm runs lost data at R = 5 in simulation. So it needs R set one above the minimum (no loss in 24 runs at R = 6, which still allows a true rate up to about 14%). More time below target in the churn test on the code, and slower to shrink back after churn. No exhaustive model check of its decision code in Rust. |
+| **Weaknesses** | Its safety margin comes from storing far more than R (12–29 copies per range against a target of 5). That costs storage and bandwidth, and the margin is not something you set. Copies more data under churn. | Lean storage means a die-off can kill every copy of a range at once: 2 of 24 storm runs lost data at R = 5 in simulation. So it needs R set one above the minimum (no loss in 24 runs at R = 6, which still allows a true rate up to about 14%). More time below target in the churn test on the code, and sometimes slower to shrink back after churn. No exhaustive model check of its decision code in Rust. |
 | **On the fork** | V6 is the default; turn on `expanding_repair` for V4 | turn on `coordinated_growth` and `expanding_repair` |
 
 Simulation figures are from [reports/REPORT_v7.md](reports/REPORT_v7.md) and were measured without V4; V4 changes what happens after a die-off, not how much is stored day to day ([results/repair_v7.md](results/repair_v7.md)).
@@ -55,16 +55,17 @@ No data was lost or unreachable in any run.
 | mean stored during churn (sectors; floor 2,560) | 8.7k | **6.8k** |
 | stored once everyone is back | **2.8k–3.0k** | 3.0k–4.2k |
 
-The two never overlap: on each measure the best run of one rule is worse
-than the worst run of the other. V6+V4 spends about a fifth as long below
-target; V7+V4 copies about half as much and stores about a fifth less while
-churn lasts, but is slower to shrink back once it ends. Which matters more
+On time below target, copying and storage during churn the two never
+overlap: the best run of one rule is worse than the worst run of the other.
+V6+V4 spends about a fifth as long below target; V7+V4 copies about half as
+much and stores about a fifth less while churn lasts. After churn, V7+V4
+sometimes takes longer to shrink back; this varies from run to run (a rerun
+of the seed that ended at 4.2k ended at 2.9k), and the cause is not yet
+known. Which matters more
 depends on the network: where a lost copy costs more than bandwidth, V6+V4;
 where bandwidth and storage are the constraint, V7+V4.
 
-**Open for both:** under churn, nodes keep "unresponsive" marks on peers
-that are back, sometimes for 10–14 peers; a node that sees no peers holds
-everything; copying sometimes stalls; starting from zero storage, a node that
+**Open for both:** a node that sees no peers holds everything; copying sometimes stalls; starting from zero storage, a node that
 stays up but loses its network, and runs over 50 nodes on the code are not yet
 tested.
 
