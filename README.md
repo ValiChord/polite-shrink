@@ -38,7 +38,7 @@ killed at once, 2 of 6 runs stuck below target). They differ in how nodes
 | | V6+V4 | V7+V4 |
 |---|---|---|
 | **Strengths** | Stores far more than the target, so a sudden die-off rarely takes every copy of a range at once: no data lost in 24 storm runs at R = 5 in simulation. Less time below target in the churn test on the code (below). Settles better after a network split heals. The V6 decision code has an exhaustive model check in Rust. | Under half V6's storage and a fifth of its data transfer in simulation, with R one above the minimum. Copies about half as much data as V6+V4 in the churn test on the code. Spreads storage more evenly in simulation: the busiest 10% of nodes hold 35% of the data, against 69% under V6. Faster start-up. |
-| **Weaknesses** | Its safety margin comes from storing far more than R (12–29 copies per range against a target of 5). That costs storage and bandwidth, and the margin is not something you set. Copies more data under churn. | Lean storage means a die-off can kill every copy of a range at once: 2 of 24 storm runs lost data at R = 5 in simulation. So it needs R set one above the minimum (no loss in 24 runs at R = 6, which still allows a true rate up to about 14%). More time below target in the churn test on the code. No exhaustive model check of its decision code in Rust. |
+| **Weaknesses** | Its safety margin comes from storing far more than R (12–29 copies per range against a target of 5). That costs storage and bandwidth, and the margin is not something you set. Copies more data under churn. | Lean storage means a die-off can kill every copy of a range at once: 2 of 24 storm runs lost data at R = 5 in simulation. So it needs R set one above the minimum (no loss in 24 runs at R = 6, which still allows a true rate up to about 14%). More time below target in the churn test on the code, and slower to shrink back after churn. No exhaustive model check of its decision code in Rust. |
 | **On the fork** | V6 is the default; turn on `expanding_repair` for V4 | turn on `coordinated_growth` and `expanding_repair` |
 
 Simulation figures are from [reports/REPORT_v7.md](reports/REPORT_v7.md) and were measured without V4; V4 changes what happens after a die-off, not how much is stored day to day ([results/repair_v7.md](results/repair_v7.md)).
@@ -48,15 +48,19 @@ leaving and returning, about a quarter offline at a time, plus one burst
 outage; [`sharding_churn.rs`](https://github.com/topeuph-ai/kitsune2/blob/feat/sharding-v6/crates/gossip/tests/sharding_churn.rs)).
 No data was lost or unreachable in any run.
 
-| | V6+V4 | V7+V4 |
+| average of 5 runs (seeds 1111–5555) | V6+V4 | V7+V4 |
 |---|---|---|
-| time below target (sector-seconds) | 920 | 3,616 / 8,832 |
-| sectors copied | 29.5k | 14.4k / 15.1k |
-| mean stored (sectors; floor 2,560) | 9.3k | 6.9k / 7.1k |
+| time below target (sector-seconds) | **1,233** (872–2,114) | 6,019 (3,616–8,832) |
+| sectors copied | 28.3k (22.4k–30.8k) | **14.2k** (13.0k–15.5k) |
+| mean stored during churn (sectors; floor 2,560) | 8.7k | **6.8k** |
+| stored once everyone is back | **2.8k–3.0k** | 3.0k–4.2k |
 
-Two seeds each; one V6+V4 run was invalid (the test started churn before the
-network had settled; the test is now fixed). More seeds are planned before
-choosing between the two.
+The two never overlap: on each measure the best run of one rule is worse
+than the worst run of the other. V6+V4 spends about a fifth as long below
+target; V7+V4 copies about half as much and stores about a fifth less while
+churn lasts, but is slower to shrink back once it ends. Which matters more
+depends on the network: where a lost copy costs more than bandwidth, V6+V4;
+where bandwidth and storage are the constraint, V7+V4.
 
 **Open for both:** under churn, nodes keep "unresponsive" marks on peers
 that are back, sometimes for 10–14 peers; a node that sees no peers holds
