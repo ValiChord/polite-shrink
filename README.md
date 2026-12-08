@@ -65,9 +65,32 @@ known. Which matters more
 depends on the network: where a lost copy costs more than bandwidth, V6+V4;
 where bandwidth and storage are the constraint, V7+V4.
 
-**Open for both:** a node that sees no peers holds everything; copying sometimes stalls; starting from zero storage, a node that
-stays up but loses its network, and runs over 50 nodes on the code are not yet
-tested.
+**When nodes lose their network** instead of going to sleep (they keep
+running but reach no one), the churn test found a problem in kitsune2
+itself, not in either rule. A node marks a peer "unresponsive" when a send
+fails and will not contact it until the mark expires (up to 20 minutes). A
+node that loses its network marks every peer it tries, and its peers mark
+it; once back, neither side makes the first move. By the end of churn every
+node had marked every other one and gossip had stopped. It recovered only
+when the marks expired. The fork now fixes this in kitsune2's gossip
+(`recheck_marked_interval_ms`, on by default): every 30 seconds a node
+tries one peer it has marked, and any message from a peer lifts the mark,
+so one contact clears both sides. Same seed, before and after the fix:
+
+| lost-network churn, seed 4444 | V6+V4 | V7+V4 |
+|---|---|---|
+| stored at the end (normal ≈ 2.9k) | 9.2k → **3.0k** | 6.9k → **3.1k** |
+| time below target (sector-seconds) | 642 → **336** | 8,652 → **3,072** |
+| marks held both ways at the end | 1,722 → **0** | 1,722 → **0** |
+| sectors copied | 12.8k → 41.7k | 5.5k → 27.8k |
+
+Copying rises because the network is no longer frozen. No data was lost in
+any run. One seed per rule so far. The asleep-mode table above was measured
+before the fix; in asleep mode marks were rare, so the fix should change
+little there, but that has not been rerun.
+
+**Open for both:** a node that sees no peers holds everything; copying sometimes stalls; starting from zero storage and runs over 50 nodes on the
+code are not yet tested.
 
 ## The rule: V6, "patient lowest"
 
