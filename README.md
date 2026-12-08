@@ -37,8 +37,8 @@ killed at once, 2 of 6 runs stuck below target). They differ in how nodes
 
 | | V6+V4 | V7+V4 |
 |---|---|---|
-| **Strengths** | Stores far more than the target, so a sudden die-off rarely takes every copy of a range at once: no data lost in 24 storm runs at R = 5 in simulation. Less time below target in the churn test on the code (below). Settles better after a network split heals. The V6 decision code has an exhaustive model check in Rust. | Under half V6's storage and a fifth of its data transfer in simulation, with R one above the minimum. Copies about half as much data as V6+V4 in the churn test on the code. Spreads storage more evenly in simulation: the busiest 10% of nodes hold 35% of the data, against 69% under V6. Faster start-up. |
-| **Weaknesses** | Its safety margin comes from storing far more than R (12–29 copies per range against a target of 5). That costs storage and bandwidth, and the margin is not something you set. Copies more data under churn. | Lean storage means a die-off can kill every copy of a range at once: 2 of 24 storm runs lost data at R = 5 in simulation. So it needs R set one above the minimum (no loss in 24 runs at R = 6, which still allows a true rate up to about 14%). More time below target in the churn test on the code, and sometimes slower to shrink back after churn. No exhaustive model check of its decision code in Rust. |
+| **Strengths** | Stores far more than the target, so a sudden die-off rarely takes every copy of a range at once: no data lost in 24 storm runs at R = 5 in simulation. Less time below target in the churn test on the code (below). Settles better after a network split heals. The V6 decision code has an exhaustive model check in Rust. | Under half V6's storage and a fifth of its data transfer in simulation, with R one above the minimum. Copies about 40% as much data as V6+V4 in the churn test on the code. Spreads storage more evenly in simulation: the busiest 10% of nodes hold 35% of the data, against 69% under V6. Faster start-up. |
+| **Weaknesses** | Its safety margin comes from storing far more than R (12–29 copies per range against a target of 5). That costs storage and bandwidth, and the margin is not something you set. Copies more data under churn. | Lean storage means a die-off can kill every copy of a range at once: 2 of 24 storm runs lost data at R = 5 in simulation. So it needs R set one above the minimum (no loss in 24 runs at R = 6, which still allows a true rate up to about 14%). About 7× the time below target in the churn test on the code. Once, before the recheck fix, slower to shrink back after churn. No exhaustive model check of its decision code in Rust. |
 | **On the fork** | V6 is the default; turn on `expanding_repair` for V4 | turn on `coordinated_growth` and `expanding_repair` |
 
 Simulation figures are from [reports/REPORT_v7.md](reports/REPORT_v7.md) and were measured without V4; V4 changes what happens after a die-off, not how much is stored day to day ([results/repair_v7.md](results/repair_v7.md)).
@@ -48,20 +48,22 @@ leaving and returning, about a quarter offline at a time, plus one burst
 outage; [`sharding_churn.rs`](https://github.com/topeuph-ai/kitsune2/blob/feat/sharding-v6/crates/gossip/tests/sharding_churn.rs)).
 No data was lost or unreachable in any run.
 
-| average of 5 runs (seeds 1111–5555) | V6+V4 | V7+V4 |
+| average of 5 runs (seeds 1111–5555), with the recheck fix below | V6+V4 | V7+V4 |
 |---|---|---|
-| time below target (sector-seconds) | **1,233** (872–2,114) | 6,019 (3,616–8,832) |
-| sectors copied | 28.3k (22.4k–30.8k) | **14.2k** (13.0k–15.5k) |
-| mean stored during churn (sectors; floor 2,560) | 8.7k | **6.8k** |
-| stored once everyone is back | **2.8k–3.0k** | 3.0k–4.2k |
+| time below target (sector-seconds) | **852** (550–1,642) | 6,192 (4,076–8,130) |
+| sectors copied | 29.3k (24.8k–34.1k) | **11.2k** (8.9k–13.8k) |
+| mean stored during churn (sectors; floor 2,560) | 8.4k | **6.0k** |
+| stored once everyone is back | 2.87k–2.95k | 2.81k–3.11k |
 
 On time below target, copying and storage during churn the two never
 overlap: the best run of one rule is worse than the worst run of the other.
-V6+V4 spends about a fifth as long below target; V7+V4 copies about half as
-much and stores about a fifth less while churn lasts. After churn, V7+V4
-sometimes takes longer to shrink back; this varies from run to run (a rerun
-of the seed that ended at 4.2k ended at 2.9k), and the cause is not yet
-known. Which matters more
+V6+V4 spends about a seventh as long below target; V7+V4 copies about 40%
+as much and stores about 30% less while churn lasts. The same five seeds
+run before the fix gave the same picture (V6+V4: 1,233 below target, 28.3k
+copied, 8.7k stored; V7+V4: 6,019, 14.2k, 6.8k). Before the fix, one V7+V4
+run took longer to shrink back after churn (it ended at 4.2k, and a rerun
+of the same seed ended at 2.9k); with the fix all five ended near 3k. Five
+runs are too few to say the fix is the reason. Which matters more
 depends on the network: where a lost copy costs more than bandwidth, V6+V4;
 where bandwidth and storage are the constraint, V7+V4.
 
@@ -75,7 +77,8 @@ node had marked every other one and gossip had stopped. It recovered only
 when the marks expired. The fork now fixes this in kitsune2's gossip
 (`recheck_marked_interval_ms`, on by default): every 30 seconds a node
 tries one peer it has marked, and any message from a peer lifts the mark,
-so one contact clears both sides. Same seed, before and after the fix:
+so one contact clears both sides. (The churn test runs it every 2 seconds
+to fit its short timescale.) Same seed, before and after the fix:
 
 | lost-network churn, seed 4444 | V6+V4 | V7+V4 |
 |---|---|---|
@@ -85,9 +88,8 @@ so one contact clears both sides. Same seed, before and after the fix:
 | sectors copied | 12.8k → 41.7k | 5.5k → 27.8k |
 
 Copying rises because the network is no longer frozen. No data was lost in
-any run. One seed per rule so far. The asleep-mode table above was measured
-before the fix; in asleep mode marks were rare, so the fix should change
-little there, but that has not been rerun.
+any run. One seed per rule so far. In asleep mode (the table above) the fix
+changes little: marks there were rare to begin with.
 
 **Open for both:** a node that sees no peers holds everything; copying sometimes stalls; starting from zero storage and runs over 50 nodes on the
 code are not yet tested.
