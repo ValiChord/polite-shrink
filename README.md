@@ -91,6 +91,35 @@ Copying rises because the network is no longer frozen. No data was lost in
 any run. One seed per rule so far. In asleep mode (the table above) the fix
 changes little: marks there were rare to begin with.
 
+**Claimed copies that did not hold the newest data.** The tests now check
+what each node really holds, not just the range it claims: they write new
+data during the run and count a copy only if it holds everything in its
+range that is more than 30 seconds old. This found a second problem in
+kitsune2 itself, not in either rule. kitsune2 sends recent data (roughly the
+last 15–30 minutes) only as "everything new since last time", with one
+bookmark per partner, not one per range. A node that widens its range keeps
+the old bookmark, so it is never sent recent data its partner already had in
+the new range, and the hash check that would catch the gap leaves out data
+that recent. The node claims the range anyway. kitsune2's own code notes the
+gap as a to-do (`update_new_ops_bookmark` in `respond.rs`). In a die-off test
+(50 nodes, R = 5, 40% killed), before the fix, sectors were still short of
+copies when the count said everything was back at R in 6 of 8 V6+V4 runs and
+1 of 10 V7+V4 runs; once, 16 sectors stayed short for the full 5 minutes the
+test watched. The fork now fixes this in kitsune2's gossip: a node remembers
+which ranges each partner's bookmark covered and, if it has since widened,
+asks that partner again for the last 30 minutes. With the fix there were no
+hidden shortfalls in 10 die-off runs and 4 churn runs, and the real heal
+time after the die-off was 4–8 s for V6+V4 and 9–27 s for V7+V4. A test that
+shows the gap on its own: `widened_arc_misses_recent_data` in
+[`sharding_false_sync.rs`](https://github.com/topeuph-ai/kitsune2/blob/feat/sharding-v6/crates/gossip/tests/sharding_false_sync.rs)
+(with the fix the widened node gets the data in 0.3 s; without it, not within
+3 minutes).
+
+Churn with the fix, two seeds (1111, 2222), with new data written during
+churn: V6+V4 below target 1,047 and 1,415 sector-seconds, copied 27.2k and
+31.3k; V7+V4 2,912 and 6,800, copied 11.8k and 15.2k. The same picture as
+the table above, which is from runs before this fix and without new data.
+
 **Open for both:** a node that sees no peers holds everything; copying sometimes stalls; starting from zero storage and runs over 50 nodes on the
 code are not yet tested.
 
