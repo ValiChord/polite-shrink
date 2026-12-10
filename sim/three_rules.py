@@ -48,7 +48,7 @@ from partition_v7 import PartitionV7Sim
 
 N, FLOOR, T0, TICKS = 200, 5, 2500, 4000
 RULES = {"V6+V4 R5": ("v6", 5), "V7+V4 R7": ("v7", 7),
-         "real-only R7": ("real", 7)}
+         "real-only R7": ("real", 7), "V7r+V4 R7": ("v7r", 7)}
 SCEN = {
     "churn": dict(world=dict(churn_from=1200, churn_death_p=0.0004), t0=1200),
     "late24": dict(world=dict(storm_at=T0, storm_frac=0.30), late=24),
@@ -222,7 +222,7 @@ def run(args):
     cfg = replace(Config(seed=seed), n_agents=N, clamp_min_peers=2,
                   redundancy=r)
     ini, ev, jo = make_world(cfg, TICKS, **sc["world"])
-    arm = V7ARM if kind == "v7" else ALONG
+    arm = V7ARM if kind in ("v7", "v7r") else ALONG
     if "split" in sc:
         windows, frac = sc["split"]
         sides = make_sides(cfg, len(ini) + sum(len(j) for j in jo.values()),
@@ -236,7 +236,7 @@ def run(args):
         if sim.loss:
             sim._init_loss()
         windows, t_last = None, sc.get("t0", T0)
-    sim.real = kind == "real"
+    sim.real = kind in ("real", "v7r")
     t0 = sc.get("t0", T0)
     below, stored = [], []
     for t in range(TICKS):
@@ -303,9 +303,12 @@ def main():
     ap.add_argument("--procs", type=int, default=2)
     ap.add_argument("--scen", default=",".join(SCEN))
     ap.add_argument("--out", default="three_rules")
+    ap.add_argument("--rules", default=",".join(RULES))
+    ap.add_argument("--merge", default="",
+                    help="comma-separated earlier .jsonl names to fold into the table")
     a = ap.parse_args()
     work = [(s, r, SEED_BASE + i) for i in range(a.seeds)
-            for s in a.scen.split(",") for r in RULES]
+            for s in a.scen.split(",") for r in a.rules.split(",")]
     rows = []
     with Pool(a.procs) as p, open(os.path.join(RESULTS_DIR, a.out + ".jsonl"),
                                   "w") as fh:
@@ -313,6 +316,9 @@ def main():
             rows.append(x)
             fh.write(json.dumps(x) + "\n")
             fh.flush()
+    for name in filter(None, a.merge.split(",")):
+        with open(os.path.join(RESULTS_DIR, name + ".jsonl")) as fh:
+            rows += [json.loads(l) for l in fh if l.strip()]
     L = table(rows, a.seeds)
     open(os.path.join(RESULTS_DIR, a.out + ".md"), "w",
          encoding="utf-8").write("\n".join(L) + "\n")
