@@ -20,9 +20,9 @@ date.
 > take a sector below R and always makes progress, and it finds by itself the
 > cascade that breaks the older rule.
 
-## The two leading candidates: V6+V4 and V7+V4
+## The three candidates: V6+V4, V7+V4 and V6r+V4
 
-Both shrink by V6's rule (below). Both add **V4**, an expanding-ring repair:
+All three shrink by V6's rule (below). All three add **V4**, an expanding-ring repair:
 if part of the data is short of copies and no nearby node is allowed to grow
 into it, nodes further out step in, nearest first. Without it a range could
 stay short after a large die-off (on the kitsune2 code: V7, 50 nodes, 40%
@@ -34,6 +34,13 @@ killed at once, 2 of 6 runs stuck below target). They differ in how nodes
 - **V7+V4**: growth is coordinated too. A node announces the range it means to
   take, waits, and stands down if a lower-ID node is already taking it. A
   range down to one copy or none is still repaired at once.
+- **V6r+V4**: as V6+V4, but a node grows only for copies that are really
+  missing. V6+V4 and V7+V4 count a copy as gone as soon as its holder
+  announces it will drop it; V6r+V4 waits until it has gone. Added in
+  December 2026; see [below](#v6rv4-grow-only-for-real-gaps).
+
+No candidate is best on every measure. A network can pick the one that fits
+its priorities.
 
 | | V6+V4 | V7+V4 |
 |---|---|---|
@@ -120,7 +127,61 @@ churn: V6+V4 below target 1,047 and 1,415 sector-seconds, copied 27.2k and
 31.3k; V7+V4 2,912 and 6,800, copied 11.8k and 15.2k. The same picture as
 the table above, which is from runs before this fix and without new data.
 
-**Open for both:** a node that sees no peers holds everything; copying sometimes stalls; starting from zero storage and runs over 50 nodes on the
+### V6r+V4: grow only for real gaps
+
+**Why it exists.** Under V6+V4, the storage pile-up on a few nodes comes from
+precautionary growth. In calm periods, every ordinary grow in simulation (1,356
+across 4 worlds) was triggered by a node announcing it would drop data, never
+by a copy actually missing ([results/handover.md](results/handover.md)). The
+nodes that grow are those already wide, so the pile-up feeds itself. The
+kitsune2 code does the same: its grow check counts announced drops as already
+gone. With real-only growth, the busiest 10% of nodes hold about 30% of the
+data instead of 93%.
+
+**The trade-off it brings is a stampede.** When a real gap opens, every node
+that sees it grows at once. That is why V6r+V4 recovers fastest, and also
+why its storage briefly about doubles during trouble. Turn-taking (V7) removes
+the stampede but also the speed: V7+V4 with real-only growth (V7r+V4) behaves
+almost exactly like V7+V4 (about 4% less storage, slightly more time below
+target, same recovery), so it is not offered as a separate candidate
+([results/three_rules_v7r.md](results/three_rules_v7r.md)).
+
+**Four-scenario comparison** (simulation: 200 nodes, 48 worlds per scenario,
+the same worlds for every rule, storage roughly matched: R = 5 for V6+V4,
+R = 7 for the others; [results/three_rules.md](results/three_rules.md)):
+
+| | V6+V4 (R5) | V7+V4 (R7) | V6r+V4 (R7) |
+|---|---|---|---|
+| runs losing data, 30% die-off with dead nodes still visible for 24 / 96 ticks | 1/48, 3/48 | 0, 0 | 0, 0 |
+| time below 5 copies after that die-off (sector-ticks, 24-tick case) | 14,489 | 14,396 | **7,658** |
+| ticks until none below 5 (median, 24-tick case) | 71 | 119 | **66** |
+| time below 5 under steady churn | 15,967 | 1,569 | **1** |
+| peak storage after the die-off | 4,544 | **4,124** | 7,987 |
+| peak storage during a 50/50 network split | 8,740 | **8,269** | 17,604 |
+| data copied during three short splits | 20,738 | **9,479** | 29,671 |
+
+None of the three lost data in the splits, under message loss or under steady
+churn. Storage settles back to the same level for all three once things calm
+down. V6+V4's losses here fit a wider pattern. Its storage is concentrated on
+a few nodes, so a die-off loses data less often (1% vs 3% of simulated 40%
+die-offs against V7+V4 at equal storage), but loses far more when it does
+(157 vs 13 sectors per loss; [results/per_range.md](results/per_range.md)).
+This matches what the copysets paper found for cloud storage (Cidon et al.,
+USENIX ATC 2013).
+
+**Safe only with V6's re-check.** On the kitsune2 code, real-only growth on
+the older V3 rule (no re-check) let four nodes drop the same range and lost
+the last copy; under V6 the re-check stopped one of them and a copy survived
+(`forced_cascade_masked_by_fast_regrow` in `sharding_cascade.rs`).
+
+**On the code:** the `real_only_growth` option (off by default), on the fork
+branch `feat/real-only-growth` (built on `feat/sharding-v6`). The full sharding
+test suite passes with it on, alone and with `coordinated_growth`. A one-hour
+chaos test (four 15-minute runs, about 190 random kills and joins) saw no copy
+dip below target after a death, and no data lost. Not yet measured in the
+churn test on the code.
+
+**Open for all three:** a node that sees no peers holds everything; copying sometimes stalls; starting from zero storage and runs over 50 nodes on the
 code are not yet tested.
 
 ## The rule: V6, "patient lowest"
@@ -155,6 +216,8 @@ what backs each claim are on one page: **[SPEC_V6.md](SPEC_V6.md)**.
   coordinated as well as shrinking; V4 is the repair described above. See
   [reports/REPORT_v7.md](reports/REPORT_v7.md) and
   [results/repair_v7.md](results/repair_v7.md).
+- **V6r+V4** is the `real_only_growth` option, off by default, on branch
+  `feat/real-only-growth`, which is `feat/sharding-v6` plus that option.
 
 ## Try it
 
