@@ -122,10 +122,30 @@ shows the gap on its own: `widened_arc_misses_recent_data` in
 (with the fix the widened node gets the data in 0.3 s; without it, not within
 3 minutes).
 
-Churn with the fix, two seeds (1111, 2222), with new data written during
-churn: V6+V4 below target 1,047 and 1,415 sector-seconds, copied 27.2k and
-31.3k; V7+V4 2,912 and 6,800, copied 11.8k and 15.2k. The same picture as
-the table above, which is from runs before this fix and without new data.
+**Churn with the fix, all three candidates** on the same code and the same
+five seeds (1111–5555), with new data written during churn (branch
+`feat/real-only-growth`; V6r+V4 is `real_only_growth` on). No data was lost
+or unreachable in any of the 15 runs.
+
+| average of 5 runs, with both fixes | V6+V4 | V7+V4 | V6r+V4 |
+|---|---|---|---|
+| time below target (sector-seconds) | **1,660** (964–2,465) | 4,900 (2,222–6,806) | 2,152 (1,128–3,396) |
+| sectors copied | 29.0k (27.2k–31.3k) | 14.0k (11.8k–15.2k) | **9.6k** (7.4k–12.1k) |
+| mean stored during churn (sectors; floor 2,560) | 8.7k | 6.5k | **6.0k** |
+| stored once everyone is back | 2.78k–2.94k | 2.83k–2.99k | 2.85k–3.06k |
+
+V6r+V4 copied the least on all five seeds and spent less time below target
+than V7+V4 on all five; V6+V4 had the least time below target on four of
+five. V6r+V4 stored the least during churn on four of five (V7+V4 on the
+other). V6+V4 against V7+V4 points the same way as the table above (runs
+before the bookmark fix, without new data), but the gap is narrower: about
+3× the time below target rather than 7×, and about 2× the copying rather
+than 2.6×. One seed (4444)
+ended with one sector truly below target but counted at it, under both
+V6+V4 and V6r+V4, not V7+V4; it is the same in both V6-family rules, so not
+caused by real-only growth. Churn is gentle trouble (a few nodes at a time,
+one burst of 6–8); V6r+V4's expected weak spot, the storage spike when many
+nodes die at once, is not yet measured on the code.
 
 ### V6r+V4: grow only for real gaps
 
@@ -178,8 +198,10 @@ the last copy; under V6 the re-check stopped one of them and a copy survived
 branch `feat/real-only-growth` (built on `feat/sharding-v6`). The full sharding
 test suite passes with it on, alone and with `coordinated_growth`. A one-hour
 chaos test (four 15-minute runs, about 190 random kills and joins) saw no copy
-dip below target after a death, and no data lost. Not yet measured in the
-churn test on the code.
+dip below target after a death, and no data lost. In the churn test on the
+code it copied the least of the three (about a third of V6+V4) and spent
+less than half of V7+V4's time below target (see "Churn with the fix, all three candidates" above).
+A sudden die-off on the code is not yet measured.
 
 **Open for all three:** a node that sees no peers holds everything; copying sometimes stalls; starting from zero storage and runs over 50 nodes on the
 code are not yet tested.
