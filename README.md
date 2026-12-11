@@ -124,28 +124,57 @@ shows the gap on its own: `widened_arc_misses_recent_data` in
 
 **Churn with the fix, all three candidates** on the same code and the same
 five seeds (1111–5555), with new data written during churn (branch
-`feat/real-only-growth`; V6r+V4 is `real_only_growth` on). No data was lost
-or unreachable in any of the 15 runs.
+`feat/real-only-growth`; V6r+V4 is `real_only_growth` on). The five seeds
+were run twice, so each figure is an average of 10 runs.
 
-| average of 5 runs, with both fixes | V6+V4 | V7+V4 | V6r+V4 |
+| average of 10 runs (range), with both fixes | V6+V4 | V7+V4 | V6r+V4 |
 |---|---|---|---|
-| time below target (sector-seconds) | **1,660** (964–2,465) | 4,900 (2,222–6,806) | 2,152 (1,128–3,396) |
-| sectors copied | 29.0k (27.2k–31.3k) | 14.0k (11.8k–15.2k) | **9.6k** (7.4k–12.1k) |
-| mean stored during churn (sectors; floor 2,560) | 8.7k | 6.5k | **6.0k** |
-| stored once everyone is back | 2.78k–2.94k | 2.83k–2.99k | 2.85k–3.06k |
+| time below target (sector-seconds) | **1,480** (563–2,465) | 6,340 (2,222–10,908) | 2,310 (1,128–3,612) |
+| sectors copied | 28.2k (21.6k–31.3k) | 13.0k (10.1k–15.2k) | **9.9k** (7.4k–12.1k) |
+| mean stored during churn (sectors; floor 2,560) | 8.4k (7.4k–9.7k) | 6.2k (5.3k–7.0k) | 6.0k (5.5k–7.1k) |
+| items lost (second set of runs only, see below) | 1 in 6 runs | 0 in 5 | 0 in 5 |
 
-V6r+V4 copied the least on all five seeds and spent less time below target
-than V7+V4 on all five; V6+V4 had the least time below target on four of
-five. V6r+V4 stored the least during churn on four of five (V7+V4 on the
-other). V6+V4 against V7+V4 points the same way as the table above (runs
-before the bookmark fix, without new data), but the gap is narrower: about
-3× the time below target rather than 7×, and about 2× the copying rather
-than 2.6×. One seed (4444)
-ended with one sector truly below target but counted at it, under both
-V6+V4 and V6r+V4, not V7+V4; it is the same in both V6-family rules, so not
-caused by real-only growth. Churn is gentle trouble (a few nodes at a time,
-one burst of 6–8); V6r+V4's expected weak spot, the storage spike when many
-nodes die at once, is not yet measured on the code.
+V6r+V4 spent less time below target than V7+V4 in all 10 runs and copied the
+least of the three in 9 of 10. V6+V4 had the least time below target in 9 of
+10. On storage V6r+V4 and V7+V4 are level: V6r+V4 stored less in 4 of the
+first 5 runs but only 2 of the second 5. **The runs are not exactly
+repeatable.** A seed fixes which nodes leave and return and when, not how
+gossip interleaves, so the same seed can give quite different figures (V7+V4
+averaged 4,900 sector-seconds below target in the first set and 7,780 in the
+second). Treat differences smaller than about a third as noise.
+
+**Data truly lost.** The second set of runs checked every item the test
+wrote against a record kept by the test, so data gone from every node counts
+as lost (earlier checks compared only against what the nodes still held and
+could not see it). One V6+V4 run (seed 3333) lost one item; the old "lost"
+count, which looks at claimed ranges, said 0. A rerun of the same seed lost
+nothing, so the cause is not yet known: either the item's only holder left
+for good before gossip copied it, which no rule can prevent, or the rule let
+every holder drop it. A diagnostic that tells these apart is in the churn
+test. V6+V4 and V6r+V4 also each ended one run with a sector truly below
+target but counted at it (not lost: the data still existed).
+
+Churn is gentle trouble (a few nodes at a time, one burst of 6–8).
+
+**Sudden die-off on the code** (50 nodes, R = 5, 40% killed at once, repair
+on, 5 runs per rule, storage watched for 90 s after the heal):
+
+| average of 5 runs | V6+V4 | V7+V4 | V6r+V4 |
+|---|---|---|---|
+| stored before the kill | 2,833 | 2,754 | 2,730 |
+| peak storage after the kill | 3,880 (worst 5,384) | **3,164** | 3,342 (worst 3,744) |
+| seconds back at target | 5.4 | 15 | **4.8** |
+| time truly below target (sector-seconds) | 1,348 | 3,694 | **1,343** |
+| runs with sectors nobody claimed at the kill | 1 of 5 | 0 | 0 |
+
+The storage stampede that simulation predicted for V6r+V4 (about twice
+V7+V4's peak) did not appear: its peak was about 6% above V7+V4's and below
+V6+V4's. The simulation compared V6r+V4 at R = 7 with 200 nodes; here all
+three ran at R = 5 with 50 nodes, so larger networks are still untested.
+These die-off runs predate the check against the written record, so data
+lost from every survivor would not have shown in them. In four further
+die-offs killing 70% (V6+V4 only), two lost data the old check missed (2 and
+21 sectors of new data on no survivor's disk); the check now catches it.
 
 ### V6r+V4: grow only for real gaps
 
@@ -200,8 +229,9 @@ test suite passes with it on, alone and with `coordinated_growth`. A one-hour
 chaos test (four 15-minute runs, about 190 random kills and joins) saw no copy
 dip below target after a death, and no data lost. In the churn test on the
 code it copied the least of the three (about a third of V6+V4) and spent
-less than half of V7+V4's time below target (see "Churn with the fix, all three candidates" above).
-A sudden die-off on the code is not yet measured.
+well under V7+V4's time below target; in a 40% die-off on the code it healed
+fastest and its storage peak was close to V7+V4's (see "Churn with the fix,
+all three candidates" and "Sudden die-off on the code" above).
 
 **Open for all three:** a node that sees no peers holds everything; copying sometimes stalls; starting from zero storage and runs over 50 nodes on the
 code are not yet tested.
