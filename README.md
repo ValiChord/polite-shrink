@@ -183,6 +183,29 @@ lost from every survivor would not have shown in them. In four further
 die-offs killing 70% (V6+V4 only), two lost data the old check missed (2 and
 21 sectors of new data on no survivor's disk); the check now catches it.
 
+**Network split on the code** (50 nodes, R = 5, cut into two halves of 25 for
+120 s and then healed, no other churn, repair on, new data written
+throughout, checked against the written record; seeds 1111–3333, one run
+each; test switch `set_mem_transport_partition`, `CHURN_SPLIT_*` in
+`sharding_churn.rs`):
+
+| average of 3 runs | V6+V4 | V7+V4 | V6r+V4 |
+|---|---|---|---|
+| time below target within each half (sector-seconds) | 4,530 | 10,386 | **4,037** |
+| peak storage during the split, against before | 2.48× | **2.21×** | 2.44× |
+| sectors copied | 4,700 | **3,500** | 4,000 |
+| slower half back at target | 8 s | 21 s | **6 s** |
+| storage back within 10% after the heal | 37 s | 37 s | **32 s** |
+| data lost | none | none | none |
+
+Simulation had V6r+V4 peaking at about twice V7+V4's storage in a 50/50 split
+and copying about three times as much. On the code the gaps were about 10%
+and 15%, and V6r+V4 stored and copied less than V6+V4. Much of the peak is
+unavoidable: each half must rebuild R copies on its own, so any rule needs
+at least about 1.8× during an even split. In one run per rule a sector ended
+one copy short while counted at target (the counting lag seen in churn).
+Three runs per rule is a small sample.
+
 ### V6r+V4: grow only for real gaps
 
 **Why it exists.** Under V6+V4, the storage pile-up on a few nodes comes from
@@ -237,8 +260,10 @@ chaos test (four 15-minute runs, about 190 random kills and joins) saw no copy
 dip below target after a death, and no data lost. In the churn test on the
 code it copied the least of the three (about a third of V6+V4) and spent
 well under V7+V4's time below target; in a 40% die-off on the code it healed
-fastest and its storage peak was close to V7+V4's (see "Churn with the fix,
-all three candidates" and "Sudden die-off on the code" above).
+fastest and its storage peak was close to V7+V4's; in a 50/50 network split
+on the code it again healed fastest, and the stampede simulation predicted
+did not appear (see "Churn with the fix, all three candidates", "Sudden
+die-off on the code" and "Network split on the code" above).
 
 **Open for all three:** a node that sees no peers holds everything; copying sometimes stalls; starting from zero storage and runs over 50 nodes on the
 code are not yet tested.
