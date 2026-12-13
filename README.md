@@ -124,19 +124,22 @@ shows the gap on its own: `widened_arc_misses_recent_data` in
 
 **Churn with the fix, all three candidates** on the same code and the same
 five seeds (1111–5555), with new data written during churn (branch
-`feat/real-only-growth`; V6r+V4 is `real_only_growth` on). The five seeds
-were run twice, so each figure is an average of 10 runs.
+`feat/real-only-growth`; V6r+V4 is `real_only_growth` on). V7+V4 ran the
+five seeds twice (10 runs); V6+V4 and V6r+V4 ran them four times (20 runs).
 
-| average of 10 runs (range), with both fixes | V6+V4 | V7+V4 | V6r+V4 |
+| average (range), with both fixes | V6+V4 (20 runs) | V7+V4 (10 runs) | V6r+V4 (20 runs) |
 |---|---|---|---|
-| time below target (sector-seconds) | **1,480** (563–2,465) | 6,340 (2,222–10,908) | 2,310 (1,128–3,612) |
-| sectors copied | 28.2k (21.6k–31.3k) | 13.0k (10.1k–15.2k) | **9.9k** (7.4k–12.1k) |
-| mean stored during churn (sectors; floor 2,560) | 8.4k (7.4k–9.7k) | 6.2k (5.3k–7.0k) | 6.0k (5.5k–7.1k) |
-| items lost (second set of runs only, see below) | 1 in 6 runs | 0 in 5 | 0 in 5 |
+| time below target (sector-seconds) | **1,540** (242–4,233) | 6,340 (2,222–10,908) | 1,950 (502–3,612) |
+| sectors copied | 29.0k (21.6k–34.2k) | 13.0k (10.1k–15.2k) | **10.0k** (7.4k–12.6k) |
+| mean stored during churn (sectors; floor 2,560) | 8.6k (7.4k–10.0k) | 6.2k (5.3k–7.0k) | 6.0k (5.5k–7.1k) |
+| items lost (runs checked against the record of everything written, see below) | 1 in 16 runs | 0 in 5 | 0 in 15 |
 
-V6r+V4 spent less time below target than V7+V4 in all 10 runs and copied the
-least of the three in 9 of 10. V6+V4 had the least time below target in 9 of
-10. On storage V6r+V4 and V7+V4 are level: V6r+V4 stored less in 4 of the
+V6r+V4 spent less time below target than V7+V4 in all 10 runs where both
+ran, and copied the least of the three in 9 of 10. On time below target
+V6+V4 beat V6r+V4 in 9 of the first 10 pairings but only 5 of the next 10
+(averages 1,605 against 1,590 in that set), so its lead is smaller than the
+first runs suggested and may be noise. The copying and storage gaps held in
+every set. On storage V6r+V4 and V7+V4 are level: V6r+V4 stored less in 4 of the
 first 5 runs but only 2 of the second 5. **The runs are not exactly
 repeatable.** A seed fixes which nodes leave and return and when, not how
 gossip interleaves, so the same seed can give quite different figures (V7+V4
@@ -147,12 +150,16 @@ second). Treat differences smaller than about a third as noise.
 wrote against a record kept by the test, so data gone from every node counts
 as lost (earlier checks compared only against what the nodes still held and
 could not see it). One V6+V4 run (seed 3333) lost one item; the old "lost"
-count, which looks at claimed ranges, said 0. A rerun of the same seed lost
-nothing, so the cause is not yet known: either the item's only holder left
-for good before gossip copied it, which no rule can prevent, or the rule let
-every holder drop it. A diagnostic that tells these apart is in the churn
-test. V6+V4 and V6r+V4 also each ended one run with a sector truly below
-target but counted at it (not lost: the data still existed).
+count, which looks at claimed ranges, said 0. The churn test now has a
+diagnostic that says whether a lost item's only holder left for good before
+gossip copied it (no rule can prevent that) or the rule let every holder
+drop it. With it on, 21 more runs (V6+V4 and V6r+V4, all five seeds twice,
+plus a rerun of seed 3333) lost nothing, so the cause of that one loss is
+still unknown; it is rare (1 in 16 V6+V4 runs). Brief spells where a sector
+was counted at target but truly one copy short (at most about 95
+sector-seconds) showed up with both V6+V4 and V6r+V4, so that counting lag
+is shared, not peculiar to one rule. One V6+V4 run ended with a sector truly
+below target but counted at it (not lost: the data still existed).
 
 Churn is gentle trouble (a few nodes at a time, one burst of 6–8).
 
