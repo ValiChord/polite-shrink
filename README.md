@@ -68,7 +68,10 @@ Simulation figures are from [reports/REPORT_v7.md](reports/REPORT_v7.md), [resul
 **Churn test on the kitsune2 code** (50 nodes, R = 5, 10 minutes of nodes
 leaving and returning, about a quarter offline at a time, plus one burst
 outage; [`sharding_churn.rs`](https://github.com/topeuph-ai/kitsune2/blob/feat/sharding-v6/crates/gossip/tests/sharding_churn.rs)).
-No data was lost or unreachable in any run.
+No data was lost or unreachable in any run. This first comparison was run
+before V6r+V4 existed and before the data-delivery fixes described further
+down, so it has two columns; V6r+V4 is compared with both on the same, later
+code in "Churn with the fix, all three candidates" below.
 
 | average of 5 runs (seeds 1111–5555), with the recheck fix below | V6+V4 | V7+V4 |
 |---|---|---|
@@ -87,11 +90,13 @@ run took longer to shrink back after churn (it ended at 4.2k, and a rerun
 of the same seed ended at 2.9k); with the fix all five ended near 3k. Five
 runs are too few to say the fix is the reason. Which matters more
 depends on the network: where a lost copy costs more than bandwidth, V6+V4;
-where bandwidth and storage are the constraint, V7+V4.
+where bandwidth and storage are the constraint, V7+V4 or V6r+V4. In the later
+three-way runs V6r+V4 copied and stored as little as V7+V4 while spending
+about a third of V7+V4's time below target.
 
 **When nodes lose their network** instead of going to sleep (they keep
 running but reach no one), the churn test found a problem in kitsune2
-itself, not in either rule. A node marks a peer "unresponsive" when a send
+itself, not in any of the rules. A node marks a peer "unresponsive" when a send
 fails and will not contact it until the mark expires (up to 20 minutes). A
 node that loses its network marks every peer it tries, and its peers mark
 it; once back, neither side makes the first move. By the end of churn every
@@ -102,22 +107,29 @@ tries one peer it has marked, and any message from a peer lifts the mark,
 so one contact clears both sides. (The churn test runs it every 2 seconds
 to fit its short timescale.) Same seed, before and after the fix:
 
-| lost-network churn, seed 4444 | V6+V4 | V7+V4 |
-|---|---|---|
-| stored at the end (normal ≈ 2.9k) | 9.2k → **3.0k** | 6.9k → **3.1k** |
-| time below target (sector-seconds) | 642 → **336** | 8,652 → **3,072** |
-| marks held both ways at the end | 1,722 → **0** | 1,722 → **0** |
-| sectors copied | 12.8k → 41.7k | 5.5k → 27.8k |
+| lost-network churn, seed 4444 | V6+V4 | V7+V4 | V6r+V4 |
+|---|---|---|---|
+| stored at the end (normal ≈ 2.9k) | 9.2k → **3.0k** | 6.9k → **3.1k** | 7.3k → **3.1k** |
+| time below target (sector-seconds) | 642 → **336** | 8,652 → **3,072** | 1,768 → **732** |
+| marks held both ways at the end | 1,722 → **0** | 1,722 → **0** | not counted |
+| sectors copied | 12.8k → 41.7k | 5.5k → 27.8k | 5.4k → 20.2k |
+| items lost (checked against the written record) | not checked | not checked | 11 → **0** |
 
-Copying rises because the network is no longer frozen. No data was lost in
-any run. One seed per rule so far. In asleep mode (the table above) the fix
+Copying rises because the network is no longer frozen. V6r+V4 was run
+later, on the newer code with the data-delivery fixes and the check against
+the record of everything written (described below). Without the fix it lost
+11 new items: each was written by a node that later left for good, and no
+other node ever got a copy, because gossip had stopped. This test writes new
+data without publishing it, as no Holochain app would, and the V6+V4 and
+V7+V4 runs came before that check existed, so they could not have shown such
+losses. With the fix nothing was lost. One seed per rule so far. In asleep mode (the table above) the fix
 changes little: marks there were rare to begin with.
 
 **Claimed copies that did not hold the newest data.** The tests now check
 what each node really holds, not just the range it claims: they write new
 data during the run and count a copy only if it holds everything in its
 range that is more than 30 seconds old. This found a second problem in
-kitsune2 itself, not in either rule. kitsune2 sends recent data (roughly the
+kitsune2 itself, not in any of the rules. kitsune2 sends recent data (roughly the
 last 15–30 minutes) only as "everything new since last time", with one
 bookmark per partner, not one per range. A node that widens its range keeps
 the old bookmark, so it is never sent recent data its partner already had in
@@ -131,7 +143,9 @@ test watched. The fork now fixes this in kitsune2's gossip: a node remembers
 which ranges each partner's bookmark covered and, if it has since widened,
 asks that partner again for the last 30 minutes. With the fix there were no
 hidden shortfalls in 10 die-off runs and 4 churn runs, and the real heal
-time after the die-off was 4–8 s for V6+V4 and 9–27 s for V7+V4. A test that
+time after the die-off was 4–8 s for V6+V4 and 9–27 s for V7+V4 (V6r+V4,
+added later on the same fixed code, averaged 4.8 s; see "Sudden die-off on
+the code" below). A test that
 shows the gap on its own: `widened_arc_misses_recent_data` in
 [`sharding_false_sync.rs`](https://github.com/topeuph-ai/kitsune2/blob/feat/sharding-v6/crates/gossip/tests/sharding_false_sync.rs)
 (with the fix the widened node gets the data in 0.3 s; without it, not within
