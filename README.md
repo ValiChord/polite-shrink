@@ -42,11 +42,22 @@ killed at once, 2 of 6 runs stuck below target). They differ in how nodes
 No candidate is best on every measure. A network can pick the one that fits
 its priorities.
 
-| | V6+V4 | V7+V4 |
-|---|---|---|
-| **Strengths** | Stores more than the target (about 7–8 copies per range at R = 5 in simulation), so a sudden die-off rarely takes every copy of a range at once: no data lost in 24 runs of a 30% storm (though a range fell to 2 copies), and 2 of 120 runs of a 40% die-off lost data, one of them because survivors shrank on an out-of-date picture ([results/scaling_loss_check.md](results/scaling_loss_check.md)). Less time below target in the churn test on the code (below). Settles better after a network split heals. The V6 decision code has an exhaustive model check in Rust. | In simulation it transfers under a fifth as much data as V6+V4 (7–18%). At R = 5 it stores about 80% as much (5.6–5.9 copies per range); with the spare copy it needs (R = 6), storage is about the same as V6+V4 (6.6–6.8 copies). Copies about 40% as much data as V6+V4 in the churn test on the code. Spreads storage more evenly in simulation: after start-up the busiest 10% of nodes hold 35% of the data, against 92% under V6+V4. Faster start-up. |
-| **Weaknesses** | Its safety margin comes from storing more than R (7–8 copies per range against a target of 5), and the margin is not something you set. Storage piles up on a few nodes: the busiest 10% hold about 92% of the data in simulation, and the share grows with network size (32% at 12 nodes, 91% at 400; [results/scaling_v6v7.md](results/scaling_v6v7.md)). A die-off within a node's view delay can lead survivors to shrink on an out-of-date picture (1 of 120 runs lost data that way). Copies more data under churn. | Lean storage means a die-off can kill every copy of a range at once: at R = 5 in simulation, 2 of 24 runs of a 30% storm and 8 of 120 runs of a 40% die-off lost data, all at the moment of the kill. So it needs R set one above the minimum (no loss in 24 runs at R = 6, which still allows a true rate up to about 14%). About 7× the time below target in the churn test on the code. Once, before the recheck fix, slower to shrink back after churn. No exhaustive model check of its decision code in Rust. |
-| **On the fork** | V6 is the default; turn on `expanding_repair` for V4 | turn on `coordinated_growth` and `expanding_repair` |
+| | V6+V4 | V7+V4 | V6r+V4 |
+|---|---|---|---|
+| **Strengths** | Stores more than the target (about 7–8 copies per range at R = 5 in simulation), so a sudden die-off rarely takes every copy of a range at once: no data lost in 24 runs of a 30% storm (though a range fell to 2 copies), and 2 of 120 runs of a 40% die-off lost data, one of them because survivors shrank on an out-of-date picture ([results/scaling_loss_check.md](results/scaling_loss_check.md)). Probably the fastest back to target under churn on the code (below). Settles better after a network split heals. The V6 decision code has an exhaustive model check in Rust. | In simulation it transfers under a fifth as much data as V6+V4 (7–18%). At R = 5 it stores about 80% as much (5.6–5.9 copies per range); with the spare copy it needs (R = 6), storage is about the same as V6+V4 (6.6–6.8 copies). Spreads storage more evenly in simulation: after start-up the busiest 10% of nodes hold 35% of the data, against 92% under V6+V4. Lowest storage peaks during trouble, in simulation and on the code. Faster start-up. | On the code it has never come last on any measure in churn, die-off or a network split. It copies about a third as much as V6+V4 under churn and stores about the same as V7+V4. It was the fastest back to target after a 40% die-off and after a network split, with storage peaks within about 10% of V7+V4's. Under churn it spends far less time below target than V7+V4. No pile-up on a few nodes in calm periods (busiest 10% hold about 30% in simulation). No data lost in any run on the code. |
+| **Weaknesses** | Its safety margin comes from storing more than R (7–8 copies per range against a target of 5), and the margin is not something you set. Storage piles up on a few nodes: the busiest 10% hold about 92% of the data in simulation, and the share grows with network size (32% at 12 nodes, 91% at 400; [results/scaling_v6v7.md](results/scaling_v6v7.md)); when a die-off does lose data it loses far more (157 vs 13 sectors per loss in simulation). A die-off within a node's view delay can lead survivors to shrink on an out-of-date picture (1 of 120 runs lost data that way). Copies about three times as much as V6r+V4 under churn and stores about half as much again. The only candidate to lose an item on the code (1 in 16 churn runs, cause unknown). | Lean storage means a die-off can kill every copy of a range at once: at R = 5 in simulation, 2 of 24 runs of a 30% storm and 8 of 120 runs of a 40% die-off lost data, all at the moment of the kill. So it needs R set one above the minimum (no loss in 24 runs at R = 6, which still allows a true rate up to about 14%). About 3–4× the time below target of the others under churn on the code, and slowest back to target after a die-off or a split. No exhaustive model check of its decision code in Rust. | The newest: days of testing on the code, against weeks for the others. In simulation every node that sees a real gap grows at once, so storage about doubled during trouble at 200 nodes; at 50 nodes on the code that did not happen, but larger networks are untested. Its storage is as lean as V7+V4's, so it probably shares V7+V4's need for a spare copy (R one above the minimum); it was only simulated at R = 7, and die-offs at R = 5 that kill most copies have not been run for it. Under churn on the code V6+V4 is probably faster back to target (about 1.3× over 20 runs, 2–3× in the two latest batches; batches vary a lot). Safe only with V6's re-check: on the older rule it lost the last copy. Not yet faced the adversary search. |
+| **On the fork** | V6 is the default; turn on `expanding_repair` for V4 | turn on `coordinated_growth` and `expanding_repair` | turn on `real_only_growth` and `expanding_repair` (branch `feat/real-only-growth`) |
+
+**Overall, V6r+V4 looks like the best compromise of the three**, on present
+evidence. V6+V4 buys a little more speed under churn with about three times
+the copying and half as much storage again, piled onto a few nodes. V7+V4 is
+the cheapest in storage peaks but is slow to fill gaps everywhere it has been
+tested. V6r+V4 is close to the best on every measure and the worst on none.
+The verdict is provisional: it rests on 50-node tests, it assumes R is set
+one above the minimum as for V7+V4 until die-offs at R = 5 say otherwise,
+and the adversary search (docs/EXPLOITER_LEAGUE.md) has not been run against
+it. A network that values recovery speed above all else and has disk and
+bandwidth to spare may still prefer V6+V4.
 
 Simulation figures are from [reports/REPORT_v7.md](reports/REPORT_v7.md), [results/v7_summary_C8.md](results/v7_summary_C8.md) and [results/v7_equal_storage.md](results/v7_equal_storage.md), and were measured without V4 unless a link says otherwise. The V6+V4 figures are for V6 with `announce_alongside`, the fork's default ("V6+alongside" in the results). An earlier version of this table quoted plain V6 (12–29 copies per range, busiest 10% holding 69%), which the fork does not run. V4 is left out of most simulation runs because V4 changes what happens after a die-off, not how much is stored day to day ([results/repair_v7.md](results/repair_v7.md)).
 
@@ -156,10 +167,52 @@ gossip copied it (no rule can prevent that) or the rule let every holder
 drop it. With it on, 21 more runs (V6+V4 and V6r+V4, all five seeds twice,
 plus a rerun of seed 3333) lost nothing, so the cause of that one loss is
 still unknown; it is rare (1 in 16 V6+V4 runs). Brief spells where a sector
-was counted at target but truly one copy short (at most about 95
-sector-seconds) showed up with both V6+V4 and V6r+V4, so that counting lag
-is shared, not peculiar to one rule. One V6+V4 run ended with a sector truly
-below target but counted at it (not lost: the data still existed).
+was counted at target but truly one copy short showed up with all three
+rules. That counting lag is explained below; it was mostly an artefact of
+the test.
+
+**The counting lag, explained.** Forcing tests (two nodes, timing
+controlled; `sharding_lag.rs` on the fork) found four causes, none of them
+in the sharding rules:
+
+1. **A bookmark race.** A node that grew while a gossip request was in
+   flight recorded the wider range, so recent data in the new part was
+   skipped. Fixed on the fork.
+2. **A dropped fetch.** A node that heard of new data from a peer that then
+   went quiet dropped the request and asked no one else, leaving it to a
+   background check that runs about every 30 minutes. Fixed on the fork: the
+   data now arrives in 0.2–0.3 s instead of not within 60 s.
+3. **Claiming before the newest data arrives.** kitsune2 lets a node claim a
+   range once data fingerprints match, and those fingerprints leave out the
+   last 15–30 minutes. Not changed: it is a design question for kitsune2.
+4. **The author drops the only copy.** A node that writes new data, then
+   shrinks away from that range before anyone has copied it, strands it:
+   gossip only covers ranges both sides claim (never delivered within 60 s
+   in 3 of 3 runs). Plain kitsune2 has no retry for this. Holochain does: it
+   publishes each new item to the nodes responsible for it and re-publishes
+   every 1–5 minutes until 5 have confirmed receipt (Holochain 0.7.2,
+   `publish_dht_ops_workflow`).
+
+Cause 4 was the main one in the churn test, which wrote new data straight
+into the author's store without publishing it, as no Holochain app would.
+With Holochain-style publishing switched on in the test
+(`CHURN_HC_PUBLISH=1`), 10 churn runs (V6+V4 and V6r+V4, seeds 1111–5555)
+showed one 5-second spell of one hidden sector in all, against 3 of 10 runs
+(up to 436 sector-seconds) just before. Every new item reached 5 holders on
+the first send and nothing was lost.
+
+| with Holochain-style publishing, average of 5 seeds | V6+V4 | V6r+V4 |
+|---|---|---|
+| time below target (sector-seconds) | **775** (392–1,268) | 2,358 (992–4,107) |
+| sectors copied | 30.9k | **9.5k** |
+| mean stored during churn | 9.2k | **6.0k** |
+| hidden shortfalls | one 5 s spell | none |
+| items lost | 0 | 0 |
+
+V6+V4 was faster back to target in this batch and the one before (1,025
+against 1,968), after being level over the 10 runs before that, so it is
+probably the faster of the two under churn. The copying and storage gap is
+the same as in every batch.
 
 Churn is gentle trouble (a few nodes at a time, one burst of 6–8).
 
@@ -203,7 +256,7 @@ and copying about three times as much. On the code the gaps were about 10%
 and 15%, and V6r+V4 stored and copied less than V6+V4. Much of the peak is
 unavoidable: each half must rebuild R copies on its own, so any rule needs
 at least about 1.8× during an even split. In one run per rule a sector ended
-one copy short while counted at target (the counting lag seen in churn).
+one copy short while counted at target (the counting lag explained above; this test wrote data without publishing it).
 Three runs per rule is a small sample.
 
 ### V6r+V4: grow only for real gaps
