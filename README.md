@@ -52,7 +52,11 @@ its priorities.
 evidence. V6+V4 buys a little more speed under churn with about three times
 the copying and half as much storage again, piled onto a few nodes. V7+V4 is
 the cheapest in storage peaks but is slow to fill gaps everywhere it has been
-tested. V6r+V4 is close to the best on every measure and the worst on none.
+tested; under churn on the code, at the same settings, V6r+V4 beat it on
+every measure (about a third of its time below target, less copying, the
+same storage), so V7+V4's one remaining edge is storage peaks in a die-off or
+a split, where V6r+V4 was within about 10%. V6r+V4 is close to the best on
+every measure and the worst on none.
 It needs R set one above the minimum, as V7+V4 does
 (measured on the code, below). With that spare copy it is about as sturdy as
 V6+V4 in a heavy die-off and as fast to recover, still copies well under half
@@ -219,13 +223,15 @@ showed one 5-second spell of one hidden sector in all, against 3 of 10 runs
 (up to 436 sector-seconds) just before. Every new item reached 5 holders on
 the first send and nothing was lost.
 
-| with Holochain-style publishing, average of 5 seeds | V6+V4 | V6r+V4 |
-|---|---|---|
-| time below target (sector-seconds) | **775** (392–1,268) | 2,358 (992–4,107) |
-| sectors copied | 30.9k | **9.5k** |
-| mean stored during churn | 9.2k | **6.0k** |
-| hidden shortfalls | one 5 s spell | none |
-| items lost | 0 | 0 |
+| with Holochain-style publishing, average of 5 seeds | V6+V4 | V7+V4 | V6r+V4 |
+|---|---|---|---|
+| time below target (sector-seconds) | **775** (392–1,268) | 4,502 (2,269–8,264) | 2,358 (992–4,107) |
+| sectors copied | 30.9k | 12.7k | **9.5k** |
+| mean stored during churn | 9.2k | 6.2k | **6.0k** |
+| hidden shortfalls | one 5 s spell | one 5 s spell | none |
+| items lost | 0 | 0 | 0 |
+
+(V7+V4 was run a day later on the same code and seeds.)
 
 V6+V4 was faster back to target in this batch and the one before (1,025
 against 1,968), after being level over the 10 runs before that, so it is
@@ -292,21 +298,23 @@ With the spare copy all three are about equally fragile; the price is about
 was briefly far above normal are left out again.
 
 **Churn with the spare copy** (50 nodes, Holochain-style publishing, repair
-on, seeds 1111–5555; V6+V4 at R = 5 against V6r+V4 at R = 6):
+on, seeds 1111–5555; V6+V4 at R = 5 against V7+V4 and V6r+V4 at R = 6):
 
-| average of 5 runs | V6+V4 (R = 5) | V6r+V4 (R = 6) |
-|---|---|---|
-| sectors copied | 29,500 | **11,600** |
-| mean stored during churn | 9,100 | **7,100** |
-| time below its own target (sector-s) | **1,360** | 2,230 |
-| stored once everyone is back | **2,980** | 3,380 |
-| data lost | none | none |
+| average of 5 runs | V6+V4 (R = 5) | V7+V4 (R = 6) | V6r+V4 (R = 6) |
+|---|---|---|---|
+| sectors copied | 29,500 | 14,000 | **11,600** |
+| mean stored during churn | 9,100 | 7,200 | **7,100** |
+| time below its own target (sector-s) | **1,360** | 7,450 | 2,230 |
+| stored once everyone is back | **2,980** | 3,430 | 3,380 |
+| data lost | none | none | none |
 
 So the spare copy does not cancel V6r+V4's main strength: while nodes come
 and go it still copies about 0.4× as much as V6+V4 and stores about a fifth
 less. Time below target is measured against each rule's own target, so
 V6r+V4 is held to 6 copies and V6+V4 to 5; V6+V4 was still ahead on 3 of 5
-seeds.
+seeds. At the same spare copy, V6r+V4 beat V7+V4 on every churn measure:
+about a third of its time below target (better on all 5 seeds), less
+copying and the same storage.
 
 **Network split on the code** (50 nodes, R = 5, cut into two halves of 25 for
 120 s and then healed, no other churn, repair on, new data written
