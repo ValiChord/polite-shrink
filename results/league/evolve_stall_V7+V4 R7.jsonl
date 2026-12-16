@@ -1,0 +1,16 @@
+{"gen": 0, "best": 983.0, "median": 0.0}
+{"gen": 1, "best": 983.0, "median": 142.25}
+{"gen": 2, "best": 1578.375, "median": 244.0}
+{"gen": 3, "best": 1856.5, "median": 761.875}
+{"gen": 4, "best": 3101.5, "median": 1126.0}
+{"gen": 5, "best": 4024.375, "median": 1643.125}
+{"gen": 6, "best": 4024.375, "median": 3095.5}
+{"gen": 7, "best": 5657.0, "median": 3402.5625}
+{"gen": 8, "best": 5657.0, "median": 3275.875}
+{"gen": 9, "best": 7539.875, "median": 4111.3125}
+{"gen": 10, "best": 7539.875, "median": 4690.75}
+{"gen": 11, "best": 7539.875, "median": 4999.5625}
+{"gen": 12, "best": 7539.875, "median": 5467.1875}
+{"gen": 13, "best": 7539.875, "median": 5709.75}
+{"gen": 14, "best": 7539.875, "median": 5823.0}
+{"name": "evolve_stall_V7+V4 R7", "kind": "stall", "rules": ["V7+V4 R7"], "hist": [{"gen": 0, "best": 983.0, "median": 0.0}, {"gen": 1, "best": 983.0, "median": 142.25}, {"gen": 2, "best": 1578.375, "median": 244.0}, {"gen": 3, "best": 1856.5, "median": 761.875}, {"gen": 4, "best": 3101.5, "median": 1126.0}, {"gen": 5, "best": 4024.375, "median": 1643.125}, {"gen": 6, "best": 4024.375, "median": 3095.5}, {"gen": 7, "best": 5657.0, "median": 3402.5625}, {"gen": 8, "best": 5657.0, "median": 3275.875}, {"gen": 9, "best": 7539.875, "median": 4111.3125}, {"gen": 10, "best": 7539.875, "median": 4690.75}, {"gen": 11, "best": 7539.875, "median": 4999.5625}, {"gen": 12, "best": 7539.875, "median": 5467.1875}, {"gen": 13, "best": 7539.875, "median": 5709.75}, {"gen": 14, "best": 7539.875, "median": 5823.0}], "fit": 7539.875, "genome": {"kills": [[6, 306, 0], [53, 323, 4], [58, 195, 70], [131, 303, 0], [132, 301, 0], [155, 363, 42], [172, 328, 72], [185, 286, 30], [189, 338, 16], [198, 487, 0], [200, 425, 0], [240, 70, 7], [241, 307, 0], [258, 285, 0], [306, 326, 0], [312, 77, 0], [326, 360, 64], [331, 309, 58], [363, 330, 4]], "loss": [], "split": null}, "res": {"V7+V4 R7": [{"rule": "V7+V4 R7", "seed": 920000, "lost": 0, "min_held": 3, "one_ticks": 0, "below5": 19032, "back5": 109, "stored0": 3823, "peak": 4537, "ratio": 1.1867643212137065, "copied": 2459, "blocked": 0, "kills": 19}, {"rule": "V7+V4 R7", "seed": 920001, "lost": 0, "min_held": 4, "one_ticks": 0, "below5": 360, "back5": 0, "stored0": 3841, "peak": 4152, "ratio": 1.0809684977870346, "copied": 1180, "blocked": 0, "kills": 19}, {"rule": "V7+V4 R7", "seed": 920002, "lost": 0, "min_held": 4, "one_ticks": 0, "below5": 12270, "back5": 50, "stored0": 3974, "peak": 4535, "ratio": 1.1411675893306492, "copied": 1689, "blocked": 0, "kills": 19}, {"rule": "V7+V4 R7", "seed": 920003, "lost": 0, "min_held": 2, "one_ticks": 0, "below5": 27217, "back5": 61, "stored0": 3939, "peak": 4744, "ratio": 1.2043665905052043, "copied": 2054, "blocked": 0, "kills": 19}]}}

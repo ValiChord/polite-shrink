@@ -1,0 +1,528 @@
+{"attack": "phase 1 evolve_league_league", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 4, "below5": 2098, "stored0": 4611, "peak": 5041, "copied": 11552}
+{"attack": "phase 1 evolve_league_league", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 4, "below5": 4447, "stored0": 3103, "peak": 3333, "copied": 1108}
+{"attack": "phase 1 evolve_league_league", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4625, "peak": 5392, "copied": 12222}
+{"attack": "phase 1 evolve_league_league", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 3, "below5": 8136, "stored0": 2917, "peak": 4103, "copied": 3577}
+{"attack": "phase 1 evolve_league_league", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 4, "below5": 5969, "stored0": 3072, "peak": 5006, "copied": 7957}
+{"attack": "phase 1 evolve_league_league", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 4, "below5": 18733, "stored0": 2958, "peak": 4297, "copied": 2642}
+{"attack": "phase 1 evolve_league_league", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 3, "below5": 43636, "stored0": 3133, "peak": 4851, "copied": 10467}
+{"attack": "phase 1 evolve_league_league", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 4, "below5": 3992, "stored0": 4475, "peak": 5763, "copied": 3870}
+{"attack": "phase 1 evolve_league_league", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 4, "below5": 224, "stored0": 3797, "peak": 4384, "copied": 1934}
+{"attack": "phase 1 evolve_league_league", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3950, "peak": 4302, "copied": 2340}
+{"attack": "phase 1 evolve_league_league", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3809, "peak": 4489, "copied": 2328}
+{"attack": "phase 1 evolve_league_league", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 4, "below5": 1056, "stored0": 3838, "peak": 4538, "copied": 2033}
+{"attack": "phase 1 evolve_league_league", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3954, "peak": 4160, "copied": 1329}
+{"attack": "phase 1 evolve_league_league", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 4, "below5": 494, "stored0": 3802, "peak": 4303, "copied": 2201}
+{"attack": "phase 1 evolve_league_league", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 4, "below5": 2784, "stored0": 3899, "peak": 4140, "copied": 1714}
+{"attack": "phase 1 evolve_league_league", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 4, "below5": 1181, "stored0": 3923, "peak": 4314, "copied": 2145}
+{"attack": "phase 1 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3778, "peak": 5942, "copied": 4796}
+{"attack": "phase 1 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 4, "below5": 128, "stored0": 3745, "peak": 7699, "copied": 7986}
+{"attack": "phase 1 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3775, "peak": 6076, "copied": 4941}
+{"attack": "phase 1 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3781, "peak": 6639, "copied": 4952}
+{"attack": "phase 1 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3758, "peak": 7474, "copied": 5576}
+{"attack": "phase 1 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3776, "peak": 5756, "copied": 3360}
+{"attack": "phase 1 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3776, "peak": 8360, "copied": 4936}
+{"attack": "phase 1 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3784, "peak": 7334, "copied": 6688}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 4, "below5": 2269, "stored0": 4611, "peak": 6720, "copied": 11465}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 4, "below5": 2403, "stored0": 3103, "peak": 6626, "copied": 10234}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 4, "below5": 5661, "stored0": 4625, "peak": 7839, "copied": 13986}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 2, "below5": 5349, "stored0": 2917, "peak": 6911, "copied": 12634}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 4, "below5": 1788, "stored0": 3072, "peak": 5797, "copied": 10546}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 4, "below5": 14236, "stored0": 2958, "peak": 6030, "copied": 10873}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 2, "below5": 34844, "stored0": 3133, "peak": 5437, "copied": 8576}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 3, "below5": 20827, "stored0": 4475, "peak": 6323, "copied": 11461}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 4, "below5": 112, "stored0": 3797, "peak": 6897, "copied": 4284}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 3, "below5": 10564, "stored0": 3950, "peak": 6662, "copied": 5018}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 4, "below5": 4196, "stored0": 3809, "peak": 6505, "copied": 4040}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 3, "below5": 8512, "stored0": 3838, "peak": 6188, "copied": 4991}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 3, "below5": 3136, "stored0": 3954, "peak": 7641, "copied": 5283}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 4, "below5": 288, "stored0": 3802, "peak": 7139, "copied": 5273}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 3, "below5": 5456, "stored0": 3899, "peak": 6506, "copied": 4278}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 4, "below5": 768, "stored0": 3923, "peak": 6880, "copied": 4752}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3778, "peak": 9723, "copied": 9299}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 4, "below5": 2784, "stored0": 3745, "peak": 8834, "copied": 7981}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3775, "peak": 9478, "copied": 9119}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3781, "peak": 10654, "copied": 11739}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 4, "below5": 894, "stored0": 3758, "peak": 7990, "copied": 7397}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3776, "peak": 9644, "copied": 10109}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 4, "below5": 448, "stored0": 3776, "peak": 8345, "copied": 8850}
+{"attack": "phase 1 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3784, "peak": 8938, "copied": 8906}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4611, "peak": 8161, "copied": 13691}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3103, "peak": 7529, "copied": 13071}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4625, "peak": 8930, "copied": 15186}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 5, "below5": 0, "stored0": 2917, "peak": 10872, "copied": 19110}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 4, "below5": 719, "stored0": 3072, "peak": 7138, "copied": 6126}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 2958, "peak": 7943, "copied": 14286}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 2, "below5": 30561, "stored0": 3133, "peak": 10092, "copied": 19728}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 4, "below5": 2827, "stored0": 4475, "peak": 8582, "copied": 15409}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3797, "peak": 8370, "copied": 6247}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3950, "peak": 8048, "copied": 6067}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 2, "below5": 2704, "stored0": 3809, "peak": 8144, "copied": 6510}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3838, "peak": 7925, "copied": 5606}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 3, "below5": 2536, "stored0": 3954, "peak": 8131, "copied": 7104}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 4, "below5": 384, "stored0": 3802, "peak": 8344, "copied": 6585}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 4, "below5": 2928, "stored0": 3899, "peak": 8407, "copied": 6341}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 3, "below5": 3392, "stored0": 3923, "peak": 7917, "copied": 6670}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 4, "below5": 208, "stored0": 3778, "peak": 15014, "copied": 12960}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 3, "below5": 1888, "stored0": 3745, "peak": 18120, "copied": 16439}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 3, "below5": 1104, "stored0": 3775, "peak": 19136, "copied": 16977}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 4, "below5": 507, "stored0": 3781, "peak": 14636, "copied": 14018}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 3, "below5": 596, "stored0": 3758, "peak": 14688, "copied": 13454}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3776, "peak": 18256, "copied": 15824}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 4, "below5": 640, "stored0": 3776, "peak": 18103, "copied": 16479}
+{"attack": "phase 1 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 3, "below5": 2572, "stored0": 3784, "peak": 15580, "copied": 13484}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 4, "below5": 2195, "stored0": 4611, "peak": 7925, "copied": 14026}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 4, "below5": 7193, "stored0": 3103, "peak": 7164, "copied": 12570}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 4, "below5": 3021, "stored0": 4625, "peak": 7063, "copied": 13760}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 4, "below5": 4117, "stored0": 2917, "peak": 9360, "copied": 14173}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 4, "below5": 10442, "stored0": 3072, "peak": 8591, "copied": 12444}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 4, "below5": 2667, "stored0": 2958, "peak": 7678, "copied": 9447}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 3, "below5": 40976, "stored0": 3133, "peak": 7041, "copied": 14928}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 4, "below5": 5170, "stored0": 4475, "peak": 7085, "copied": 11719}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 4, "below5": 1854, "stored0": 3797, "peak": 8013, "copied": 5650}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 4, "below5": 3178, "stored0": 3950, "peak": 7874, "copied": 5493}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3809, "peak": 8178, "copied": 6540}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 3, "below5": 5232, "stored0": 3838, "peak": 8261, "copied": 5949}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3954, "peak": 8457, "copied": 5754}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 4, "below5": 3072, "stored0": 3802, "peak": 8462, "copied": 6060}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 3, "below5": 2075, "stored0": 3899, "peak": 8429, "copied": 5903}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 4, "below5": 4626, "stored0": 3923, "peak": 8515, "copied": 6409}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3778, "peak": 12300, "copied": 12786}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3745, "peak": 10243, "copied": 10632}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3775, "peak": 15916, "copied": 17569}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3781, "peak": 12259, "copied": 12229}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3758, "peak": 14181, "copied": 13300}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3776, "peak": 12444, "copied": 13200}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3776, "peak": 13777, "copied": 14471}
+{"attack": "phase 1 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3784, "peak": 11664, "copied": 11677}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 3, "below5": 8189, "stored0": 4611, "peak": 5962, "copied": 12445}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 4, "below5": 1535, "stored0": 3103, "peak": 4208, "copied": 1856}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 4, "below5": 5185, "stored0": 4625, "peak": 5466, "copied": 9663}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 3, "below5": 23549, "stored0": 2917, "peak": 5295, "copied": 15245}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 4, "below5": 4495, "stored0": 3072, "peak": 4814, "copied": 11981}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 2, "below5": 44695, "stored0": 2958, "peak": 3830, "copied": 3546}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 3, "below5": 16446, "stored0": 3133, "peak": 3322, "copied": 1227}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 4, "below5": 11735, "stored0": 4475, "peak": 5706, "copied": 4727}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 4, "below5": 732, "stored0": 3797, "peak": 4633, "copied": 2249}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 3, "below5": 4094, "stored0": 3950, "peak": 4382, "copied": 2450}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3809, "peak": 4541, "copied": 2082}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 4, "below5": 2387, "stored0": 3838, "peak": 4689, "copied": 3252}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 4, "below5": 384, "stored0": 3954, "peak": 4292, "copied": 2210}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 3, "below5": 3120, "stored0": 3802, "peak": 4296, "copied": 2840}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 4, "below5": 768, "stored0": 3899, "peak": 4674, "copied": 2347}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 4, "below5": 704, "stored0": 3923, "peak": 4547, "copied": 1968}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 4, "below5": 16, "stored0": 3778, "peak": 7382, "copied": 7349}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3745, "peak": 5915, "copied": 4436}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3775, "peak": 7694, "copied": 6091}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3781, "peak": 6055, "copied": 5312}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3758, "peak": 7696, "copied": 4498}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3776, "peak": 5735, "copied": 4149}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3776, "peak": 7707, "copied": 5958}
+{"attack": "phase 1 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3784, "peak": 5698, "copied": 4629}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 4, "below5": 5165, "stored0": 4611, "peak": 7733, "copied": 15753}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 4, "below5": 420, "stored0": 3103, "peak": 7110, "copied": 10963}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 4, "below5": 1734, "stored0": 4625, "peak": 6992, "copied": 11210}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 3, "below5": 5083, "stored0": 2917, "peak": 10003, "copied": 14569}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 4, "below5": 7606, "stored0": 3072, "peak": 6692, "copied": 10276}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 2958, "peak": 8376, "copied": 8508}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 3, "below5": 25934, "stored0": 3133, "peak": 8072, "copied": 16128}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4475, "peak": 9108, "copied": 15181}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 3, "below5": 6711, "stored0": 3797, "peak": 7919, "copied": 5423}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 4, "below5": 832, "stored0": 3950, "peak": 7628, "copied": 5465}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 4, "below5": 3208, "stored0": 3809, "peak": 7263, "copied": 5424}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 4, "below5": 1584, "stored0": 3838, "peak": 7733, "copied": 6670}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3954, "peak": 8280, "copied": 6055}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 4, "below5": 1048, "stored0": 3802, "peak": 8021, "copied": 5586}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 4, "below5": 2304, "stored0": 3899, "peak": 7957, "copied": 5665}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 4, "below5": 3732, "stored0": 3923, "peak": 7770, "copied": 5516}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 3, "below5": 1676, "stored0": 3778, "peak": 16284, "copied": 13563}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 4, "below5": 1424, "stored0": 3745, "peak": 17100, "copied": 14232}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3775, "peak": 17252, "copied": 14221}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 4, "below5": 576, "stored0": 3781, "peak": 14741, "copied": 12276}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3758, "peak": 18974, "copied": 15840}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 4, "below5": 240, "stored0": 3776, "peak": 19373, "copied": 16534}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 4, "below5": 768, "stored0": 3776, "peak": 15726, "copied": 13850}
+{"attack": "phase 1 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 4, "below5": 80, "stored0": 3784, "peak": 17159, "copied": 14500}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 4, "below5": 7890, "stored0": 4611, "peak": 5386, "copied": 9064}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 4, "below5": 342, "stored0": 3103, "peak": 3554, "copied": 1361}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 4, "below5": 16138, "stored0": 4625, "peak": 7116, "copied": 4854}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 4, "below5": 9082, "stored0": 2917, "peak": 3717, "copied": 1868}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 4, "below5": 1163, "stored0": 3072, "peak": 3845, "copied": 2020}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 4, "below5": 12651, "stored0": 2958, "peak": 3316, "copied": 1084}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 4, "below5": 31188, "stored0": 3133, "peak": 3660, "copied": 1634}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4475, "peak": 4917, "copied": 12608}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 3, "below5": 8630, "stored0": 3797, "peak": 4791, "copied": 3059}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3950, "peak": 4328, "copied": 1251}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 31448, "stored0": 3809, "peak": 4599, "copied": 2693}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 3, "below5": 7096, "stored0": 3838, "peak": 4819, "copied": 2288}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 4, "below5": 12560, "stored0": 3954, "peak": 4453, "copied": 2417}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 2, "below5": 9904, "stored0": 3802, "peak": 4513, "copied": 2352}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 4, "below5": 3840, "stored0": 3899, "peak": 4460, "copied": 1778}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 3, "below5": 14296, "stored0": 3923, "peak": 5213, "copied": 2580}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3778, "peak": 7015, "copied": 4746}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3745, "peak": 7716, "copied": 4994}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 4, "below5": 528, "stored0": 3775, "peak": 6036, "copied": 4458}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3781, "peak": 5708, "copied": 3569}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3758, "peak": 6340, "copied": 4082}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3776, "peak": 6985, "copied": 5292}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3776, "peak": 9394, "copied": 6396}
+{"attack": "phase 1 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 4, "below5": 96, "stored0": 3784, "peak": 6068, "copied": 4027}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4611, "peak": 9251, "copied": 17529}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3103, "peak": 6757, "copied": 9330}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4625, "peak": 9131, "copied": 18436}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 5, "below5": 0, "stored0": 2917, "peak": 11714, "copied": 20032}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3072, "peak": 7618, "copied": 9541}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 2958, "peak": 9957, "copied": 17515}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3133, "peak": 7701, "copied": 12861}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4475, "peak": 8466, "copied": 14146}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3797, "peak": 8227, "copied": 4862}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3950, "peak": 8103, "copied": 4804}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3809, "peak": 8311, "copied": 5702}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3838, "peak": 8488, "copied": 5641}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3954, "peak": 8496, "copied": 5909}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3802, "peak": 8161, "copied": 5381}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3899, "peak": 8151, "copied": 5195}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3923, "peak": 7899, "copied": 5415}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3778, "peak": 20456, "copied": 16678}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3745, "peak": 17572, "copied": 14755}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3775, "peak": 19584, "copied": 17213}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3781, "peak": 20356, "copied": 16575}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3758, "peak": 18920, "copied": 15162}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3776, "peak": 17008, "copied": 13856}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3776, "peak": 20473, "copied": 16697}
+{"attack": "phase 1 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3784, "peak": 18172, "copied": 14388}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4611, "peak": 10164, "copied": 20218}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3103, "peak": 7208, "copied": 8121}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4625, "peak": 9440, "copied": 10916}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 4, "below5": 722, "stored0": 2917, "peak": 9893, "copied": 17633}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3072, "peak": 8461, "copied": 19442}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 4, "below5": 5168, "stored0": 2958, "peak": 7641, "copied": 14424}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3133, "peak": 9285, "copied": 10233}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4475, "peak": 7857, "copied": 4703}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3797, "peak": 8062, "copied": 5273}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3950, "peak": 7856, "copied": 4790}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3809, "peak": 7916, "copied": 4831}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3838, "peak": 7907, "copied": 4983}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3954, "peak": 8133, "copied": 4687}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3802, "peak": 8033, "copied": 4779}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3899, "peak": 8619, "copied": 4996}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3923, "peak": 7972, "copied": 4523}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3778, "peak": 20292, "copied": 16979}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3745, "peak": 17868, "copied": 14355}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3775, "peak": 17880, "copied": 14297}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3781, "peak": 20172, "copied": 17691}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3758, "peak": 20232, "copied": 18010}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3776, "peak": 17212, "copied": 14672}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3776, "peak": 19006, "copied": 16758}
+{"attack": "phase 1 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3784, "peak": 17456, "copied": 13768}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4611, "peak": 8077, "copied": 13366}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3103, "peak": 8860, "copied": 17086}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 4, "below5": 6489, "stored0": 4625, "peak": 10659, "copied": 18120}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 4, "below5": 5180, "stored0": 2917, "peak": 9850, "copied": 17514}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3072, "peak": 7026, "copied": 11514}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 4, "below5": 4716, "stored0": 2958, "peak": 6571, "copied": 11961}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 4, "below5": 3245, "stored0": 3133, "peak": 9657, "copied": 10053}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4475, "peak": 6184, "copied": 3410}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3797, "peak": 8108, "copied": 5232}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3950, "peak": 8327, "copied": 4748}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3809, "peak": 8238, "copied": 5161}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3838, "peak": 8555, "copied": 5768}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3954, "peak": 8112, "copied": 4772}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3802, "peak": 8274, "copied": 5730}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3899, "peak": 8393, "copied": 5508}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3923, "peak": 8112, "copied": 5408}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3778, "peak": 15465, "copied": 13483}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3745, "peak": 15917, "copied": 12328}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3775, "peak": 15806, "copied": 12439}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3781, "peak": 16773, "copied": 13677}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3758, "peak": 20120, "copied": 16658}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3776, "peak": 20424, "copied": 16992}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3776, "peak": 17278, "copied": 13798}
+{"attack": "phase 1 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3784, "peak": 14820, "copied": 12554}
+{"attack": "phase 2 evolve_league_league", "rule": "V6+V4 R5", "seed": 920100, "lost": 224, "min_held": 0, "below5": 89856, "stored0": 4611, "peak": 8029, "copied": 19480}
+{"attack": "phase 2 evolve_league_league", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 1, "below5": 85942, "stored0": 3103, "peak": 9168, "copied": 17033}
+{"attack": "phase 2 evolve_league_league", "rule": "V6+V4 R5", "seed": 920102, "lost": 113, "min_held": 0, "below5": 80097, "stored0": 4625, "peak": 7290, "copied": 18376}
+{"attack": "phase 2 evolve_league_league", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 1, "below5": 72610, "stored0": 2917, "peak": 8073, "copied": 21122}
+{"attack": "phase 2 evolve_league_league", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 1, "below5": 85107, "stored0": 3072, "peak": 7061, "copied": 16976}
+{"attack": "phase 2 evolve_league_league", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 1, "below5": 78737, "stored0": 2958, "peak": 7908, "copied": 19738}
+{"attack": "phase 2 evolve_league_league", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 1, "below5": 89849, "stored0": 3133, "peak": 7205, "copied": 18714}
+{"attack": "phase 2 evolve_league_league", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 1, "below5": 83556, "stored0": 4475, "peak": 8882, "copied": 24722}
+{"attack": "phase 2 evolve_league_league", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 63455, "stored0": 3797, "peak": 7525, "copied": 6044}
+{"attack": "phase 2 evolve_league_league", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 88113, "stored0": 3950, "peak": 6666, "copied": 6847}
+{"attack": "phase 2 evolve_league_league", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 61482, "stored0": 3809, "peak": 7956, "copied": 7132}
+{"attack": "phase 2 evolve_league_league", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 74864, "stored0": 3838, "peak": 7487, "copied": 6701}
+{"attack": "phase 2 evolve_league_league", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 46738, "stored0": 3954, "peak": 7291, "copied": 6441}
+{"attack": "phase 2 evolve_league_league", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 50528, "stored0": 3802, "peak": 8033, "copied": 6687}
+{"attack": "phase 2 evolve_league_league", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 73135, "stored0": 3899, "peak": 8283, "copied": 7557}
+{"attack": "phase 2 evolve_league_league", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 65084, "stored0": 3923, "peak": 6973, "copied": 5835}
+{"attack": "phase 2 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 53025, "stored0": 3778, "peak": 10064, "copied": 11056}
+{"attack": "phase 2 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 34386, "stored0": 3745, "peak": 9290, "copied": 10128}
+{"attack": "phase 2 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 35072, "stored0": 3775, "peak": 10181, "copied": 10005}
+{"attack": "phase 2 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 47740, "stored0": 3781, "peak": 8757, "copied": 10751}
+{"attack": "phase 2 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 35680, "stored0": 3758, "peak": 9202, "copied": 10026}
+{"attack": "phase 2 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 36091, "stored0": 3776, "peak": 9974, "copied": 11659}
+{"attack": "phase 2 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 41827, "stored0": 3776, "peak": 10839, "copied": 11176}
+{"attack": "phase 2 evolve_league_league", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 41614, "stored0": 3784, "peak": 12202, "copied": 11639}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 1, "below5": 92830, "stored0": 4611, "peak": 8526, "copied": 19884}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 1, "below5": 89024, "stored0": 3103, "peak": 7826, "copied": 25411}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 2, "below5": 78624, "stored0": 4625, "peak": 7873, "copied": 17742}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 1, "below5": 77412, "stored0": 2917, "peak": 8336, "copied": 18924}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 1, "below5": 91245, "stored0": 3072, "peak": 9007, "copied": 22159}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 1, "below5": 81274, "stored0": 2958, "peak": 7672, "copied": 8121}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 1, "below5": 93981, "stored0": 3133, "peak": 8128, "copied": 22212}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 1, "below5": 88404, "stored0": 4475, "peak": 8808, "copied": 19387}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 92366, "stored0": 3797, "peak": 8014, "copied": 6804}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 104282, "stored0": 3950, "peak": 7853, "copied": 7214}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 2, "below5": 86169, "stored0": 3809, "peak": 8020, "copied": 6881}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 95733, "stored0": 3838, "peak": 8189, "copied": 7676}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 2, "below5": 96669, "stored0": 3954, "peak": 8006, "copied": 6934}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 89001, "stored0": 3802, "peak": 7900, "copied": 6507}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 90840, "stored0": 3899, "peak": 8287, "copied": 6961}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 86077, "stored0": 3923, "peak": 7703, "copied": 6495}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 63156, "stored0": 3778, "peak": 10448, "copied": 13650}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 60559, "stored0": 3745, "peak": 11605, "copied": 14950}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 46744, "stored0": 3775, "peak": 10858, "copied": 13609}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 61503, "stored0": 3781, "peak": 9185, "copied": 11656}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 54009, "stored0": 3758, "peak": 12302, "copied": 15834}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 59070, "stored0": 3776, "peak": 9171, "copied": 11106}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 60038, "stored0": 3776, "peak": 10750, "copied": 13413}
+{"attack": "phase 2 evolve_loss_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 2, "below5": 56081, "stored0": 3784, "peak": 9340, "copied": 11696}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 1, "below5": 112639, "stored0": 4611, "peak": 11252, "copied": 23657}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920101, "lost": 8, "min_held": 0, "below5": 118663, "stored0": 3103, "peak": 9497, "copied": 18286}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 1, "below5": 83617, "stored0": 4625, "peak": 8429, "copied": 18688}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 1, "below5": 76454, "stored0": 2917, "peak": 10997, "copied": 25154}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920104, "lost": 16, "min_held": 0, "below5": 110022, "stored0": 3072, "peak": 10248, "copied": 21119}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 1, "below5": 115194, "stored0": 2958, "peak": 8038, "copied": 19946}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 1, "below5": 126723, "stored0": 3133, "peak": 9076, "copied": 19830}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 1, "below5": 99543, "stored0": 4475, "peak": 10188, "copied": 21955}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 2, "below5": 62095, "stored0": 3797, "peak": 8616, "copied": 9358}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 99966, "stored0": 3950, "peak": 7971, "copied": 8330}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 2, "below5": 11501, "stored0": 3809, "peak": 7934, "copied": 6175}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 69755, "stored0": 3838, "peak": 8353, "copied": 10271}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 37902, "stored0": 3954, "peak": 9032, "copied": 8131}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 2, "below5": 30176, "stored0": 3802, "peak": 6886, "copied": 6530}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 44960, "stored0": 3899, "peak": 7943, "copied": 8404}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 3, "below5": 27951, "stored0": 3923, "peak": 9208, "copied": 7687}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 47651, "stored0": 3778, "peak": 15706, "copied": 15702}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 29132, "stored0": 3745, "peak": 15285, "copied": 14436}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920102, "lost": 8, "min_held": 0, "below5": 25712, "stored0": 3775, "peak": 18300, "copied": 18037}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 39452, "stored0": 3781, "peak": 14149, "copied": 15276}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 40262, "stored0": 3758, "peak": 17168, "copied": 16842}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 36248, "stored0": 3776, "peak": 16453, "copied": 15853}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 35671, "stored0": 3776, "peak": 13414, "copied": 14151}
+{"attack": "phase 2 evolve_loss_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 18026, "stored0": 3784, "peak": 10479, "copied": 10723}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 3, "below5": 29831, "stored0": 4611, "peak": 4985, "copied": 9689}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 1, "below5": 71189, "stored0": 3103, "peak": 5877, "copied": 7258}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 4, "below5": 22783, "stored0": 4625, "peak": 6806, "copied": 14709}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 1, "below5": 42718, "stored0": 2917, "peak": 5596, "copied": 15888}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 1, "below5": 52869, "stored0": 3072, "peak": 4105, "copied": 3595}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 1, "below5": 64433, "stored0": 2958, "peak": 3550, "copied": 2972}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 1, "below5": 76366, "stored0": 3133, "peak": 6872, "copied": 17500}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4475, "peak": 4673, "copied": 10045}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 30350, "stored0": 3797, "peak": 4997, "copied": 3200}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 44596, "stored0": 3950, "peak": 4617, "copied": 3029}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 38910, "stored0": 3809, "peak": 4311, "copied": 2450}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 46676, "stored0": 3838, "peak": 4844, "copied": 3042}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 44733, "stored0": 3954, "peak": 4793, "copied": 3049}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 59156, "stored0": 3802, "peak": 4989, "copied": 3162}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 33152, "stored0": 3899, "peak": 4392, "copied": 2576}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 46833, "stored0": 3923, "peak": 5345, "copied": 3412}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 29210, "stored0": 3778, "peak": 6915, "copied": 4716}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 26977, "stored0": 3745, "peak": 4578, "copied": 2416}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 27685, "stored0": 3775, "peak": 6980, "copied": 4848}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 27215, "stored0": 3781, "peak": 6752, "copied": 4764}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 29582, "stored0": 3758, "peak": 6731, "copied": 4528}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 23551, "stored0": 3776, "peak": 5039, "copied": 2696}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 25853, "stored0": 3776, "peak": 7130, "copied": 4935}
+{"attack": "phase 2 evolve_loss_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 21546, "stored0": 3784, "peak": 6662, "copied": 4357}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 1, "below5": 135786, "stored0": 4611, "peak": 4611, "copied": 13720}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 1, "below5": 148561, "stored0": 3103, "peak": 4926, "copied": 13366}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 1, "below5": 106174, "stored0": 4625, "peak": 5370, "copied": 17741}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 1, "below5": 105374, "stored0": 2917, "peak": 4662, "copied": 7143}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 1, "below5": 141993, "stored0": 3072, "peak": 5079, "copied": 12189}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 1, "below5": 157084, "stored0": 2958, "peak": 4907, "copied": 15724}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 1, "below5": 126870, "stored0": 3133, "peak": 5145, "copied": 18636}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 1, "below5": 125067, "stored0": 4475, "peak": 4475, "copied": 12255}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 2, "below5": 32990, "stored0": 3797, "peak": 4267, "copied": 2885}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 4, "below5": 12432, "stored0": 3950, "peak": 4080, "copied": 2184}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3809, "peak": 3901, "copied": 1012}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3838, "peak": 4403, "copied": 1933}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3954, "peak": 4003, "copied": 905}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3802, "peak": 4238, "copied": 1200}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3899, "peak": 3919, "copied": 1103}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3923, "peak": 4304, "copied": 1502}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 4, "below5": 12962, "stored0": 3778, "peak": 6319, "copied": 7722}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 4, "below5": 128, "stored0": 3745, "peak": 8246, "copied": 7136}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 3, "below5": 9344, "stored0": 3775, "peak": 5711, "copied": 4528}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 4, "below5": 800, "stored0": 3781, "peak": 7753, "copied": 7164}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3758, "peak": 4944, "copied": 3529}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 4, "below5": 32, "stored0": 3776, "peak": 6865, "copied": 5930}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 3, "below5": 1984, "stored0": 3776, "peak": 8525, "copied": 8741}
+{"attack": "phase 2 evolve_stall_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 3, "below5": 6348, "stored0": 3784, "peak": 4253, "copied": 1657}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 1, "below5": 94039, "stored0": 4611, "peak": 11240, "copied": 17843}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 1, "below5": 88477, "stored0": 3103, "peak": 12016, "copied": 29596}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920102, "lost": 108, "min_held": 0, "below5": 84284, "stored0": 4625, "peak": 9408, "copied": 21277}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 1, "below5": 77041, "stored0": 2917, "peak": 11214, "copied": 24620}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 1, "below5": 88043, "stored0": 3072, "peak": 12088, "copied": 28029}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 1, "below5": 81251, "stored0": 2958, "peak": 8314, "copied": 15748}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 1, "below5": 94031, "stored0": 3133, "peak": 11476, "copied": 24819}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 1, "below5": 89726, "stored0": 4475, "peak": 11260, "copied": 23056}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 85419, "stored0": 3797, "peak": 8489, "copied": 7705}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 84655, "stored0": 3950, "peak": 8632, "copied": 9719}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 2, "below5": 82745, "stored0": 3809, "peak": 7766, "copied": 6599}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 87324, "stored0": 3838, "peak": 8244, "copied": 7433}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 86339, "stored0": 3954, "peak": 8127, "copied": 7338}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 2, "below5": 86469, "stored0": 3802, "peak": 8307, "copied": 7083}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 85360, "stored0": 3899, "peak": 8431, "copied": 7375}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 86752, "stored0": 3923, "peak": 7990, "copied": 6993}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 66900, "stored0": 3778, "peak": 13776, "copied": 12494}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 62573, "stored0": 3745, "peak": 13864, "copied": 12423}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 50228, "stored0": 3775, "peak": 14608, "copied": 12785}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 64280, "stored0": 3781, "peak": 15154, "copied": 13805}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 58266, "stored0": 3758, "peak": 15808, "copied": 14258}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 60743, "stored0": 3776, "peak": 15016, "copied": 13480}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 2, "below5": 61712, "stored0": 3776, "peak": 12376, "copied": 10872}
+{"attack": "phase 2 evolve_stall_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 2, "below5": 59162, "stored0": 3784, "peak": 15188, "copied": 13516}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 1, "below5": 88200, "stored0": 4611, "peak": 5369, "copied": 14665}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 1, "below5": 98055, "stored0": 3103, "peak": 5817, "copied": 17675}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 1, "below5": 84707, "stored0": 4625, "peak": 6248, "copied": 14477}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 1, "below5": 77439, "stored0": 2917, "peak": 6470, "copied": 16228}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 1, "below5": 93989, "stored0": 3072, "peak": 4556, "copied": 5454}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 1, "below5": 102279, "stored0": 2958, "peak": 5658, "copied": 24881}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 1, "below5": 94344, "stored0": 3133, "peak": 6392, "copied": 15973}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 1, "below5": 88907, "stored0": 4475, "peak": 6056, "copied": 15381}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 91023, "stored0": 3797, "peak": 4095, "copied": 2826}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 108606, "stored0": 3950, "peak": 4416, "copied": 3875}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 84868, "stored0": 3809, "peak": 4107, "copied": 2710}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 96999, "stored0": 3838, "peak": 4451, "copied": 3566}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 90406, "stored0": 3954, "peak": 4419, "copied": 3494}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 2, "below5": 92538, "stored0": 3802, "peak": 4131, "copied": 2583}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 93001, "stored0": 3899, "peak": 4013, "copied": 2744}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 92587, "stored0": 3923, "peak": 4321, "copied": 3071}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 65567, "stored0": 3778, "peak": 10324, "copied": 9026}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 61048, "stored0": 3745, "peak": 8770, "copied": 7329}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 49632, "stored0": 3775, "peak": 10344, "copied": 8617}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 62159, "stored0": 3781, "peak": 9192, "copied": 7843}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 55350, "stored0": 3758, "peak": 11426, "copied": 9908}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 59713, "stored0": 3776, "peak": 8696, "copied": 7160}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 60746, "stored0": 3776, "peak": 9990, "copied": 8582}
+{"attack": "phase 2 evolve_stall_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 2, "below5": 54802, "stored0": 3784, "peak": 8972, "copied": 7300}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 1, "below5": 32719, "stored0": 4611, "peak": 12580, "copied": 23341}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 1, "below5": 43234, "stored0": 3103, "peak": 11028, "copied": 22232}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 1, "below5": 31488, "stored0": 4625, "peak": 12996, "copied": 25249}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 1, "below5": 29785, "stored0": 2917, "peak": 10124, "copied": 22538}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 1, "below5": 46174, "stored0": 3072, "peak": 10272, "copied": 21067}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 1, "below5": 53056, "stored0": 2958, "peak": 10608, "copied": 23029}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 1, "below5": 47442, "stored0": 3133, "peak": 9608, "copied": 25041}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 1, "below5": 39892, "stored0": 4475, "peak": 13424, "copied": 23793}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 24370, "stored0": 3797, "peak": 8316, "copied": 7027}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 40971, "stored0": 3950, "peak": 7945, "copied": 7728}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 20130, "stored0": 3809, "peak": 7890, "copied": 6325}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 18918, "stored0": 3838, "peak": 8067, "copied": 6991}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 2, "below5": 25873, "stored0": 3954, "peak": 8551, "copied": 7759}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 23632, "stored0": 3802, "peak": 7959, "copied": 6918}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 23701, "stored0": 3899, "peak": 8394, "copied": 7412}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 21221, "stored0": 3923, "peak": 8314, "copied": 7417}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 14946, "stored0": 3778, "peak": 18740, "copied": 17490}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 14196, "stored0": 3745, "peak": 17152, "copied": 15679}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 10532, "stored0": 3775, "peak": 14928, "copied": 13201}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 12808, "stored0": 3781, "peak": 17484, "copied": 16135}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 12393, "stored0": 3758, "peak": 18304, "copied": 16786}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 14278, "stored0": 3776, "peak": 16144, "copied": 14608}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 2, "below5": 13812, "stored0": 3776, "peak": 15184, "copied": 13616}
+{"attack": "phase 2 evolve_stampede_V6+V4 R5", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 2, "below5": 11755, "stored0": 3784, "peak": 16912, "copied": 15304}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4611, "peak": 8295, "copied": 14188}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 2, "below5": 11907, "stored0": 3103, "peak": 10635, "copied": 19984}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4625, "peak": 8371, "copied": 13624}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 3, "below5": 9047, "stored0": 2917, "peak": 10222, "copied": 21765}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 1, "below5": 16689, "stored0": 3072, "peak": 9636, "copied": 21927}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 2, "below5": 17925, "stored0": 2958, "peak": 7730, "copied": 9341}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 3, "below5": 19008, "stored0": 3133, "peak": 10638, "copied": 26175}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4475, "peak": 9775, "copied": 20305}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 2, "below5": 1491, "stored0": 3797, "peak": 8087, "copied": 5555}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 9394, "stored0": 3950, "peak": 8355, "copied": 7121}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 3, "below5": 2566, "stored0": 3809, "peak": 7980, "copied": 6840}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 2, "below5": 6601, "stored0": 3838, "peak": 8008, "copied": 7710}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 4, "below5": 672, "stored0": 3954, "peak": 8070, "copied": 5506}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 2896, "stored0": 3802, "peak": 8151, "copied": 6919}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 4919, "stored0": 3899, "peak": 8246, "copied": 6552}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 4957, "stored0": 3923, "peak": 8581, "copied": 6466}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 3, "below5": 656, "stored0": 3778, "peak": 16658, "copied": 13360}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3745, "peak": 19208, "copied": 15719}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 4, "below5": 352, "stored0": 3775, "peak": 18008, "copied": 14553}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3781, "peak": 16803, "copied": 13406}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 2, "below5": 1364, "stored0": 3758, "peak": 17048, "copied": 13770}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 4, "below5": 320, "stored0": 3776, "peak": 17160, "copied": 13768}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3776, "peak": 18050, "copied": 14530}
+{"attack": "phase 2 evolve_stampede_V6r+V4 R7", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 4, "below5": 348, "stored0": 3784, "peak": 17708, "copied": 14436}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 1, "below5": 24399, "stored0": 4611, "peak": 8061, "copied": 17508}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 1, "below5": 53123, "stored0": 3103, "peak": 9220, "copied": 17117}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 1, "below5": 16764, "stored0": 4625, "peak": 7963, "copied": 9107}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 1, "below5": 27018, "stored0": 2917, "peak": 11274, "copied": 25533}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 1, "below5": 41491, "stored0": 3072, "peak": 8210, "copied": 20306}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 1, "below5": 69597, "stored0": 2958, "peak": 10576, "copied": 20300}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 1, "below5": 47550, "stored0": 3133, "peak": 10808, "copied": 24141}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 4, "below5": 2479, "stored0": 4475, "peak": 8601, "copied": 18879}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 28258, "stored0": 3797, "peak": 7994, "copied": 6670}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 43249, "stored0": 3950, "peak": 8308, "copied": 7980}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 17468, "stored0": 3809, "peak": 9254, "copied": 8482}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 28578, "stored0": 3838, "peak": 8266, "copied": 7687}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 18304, "stored0": 3954, "peak": 10809, "copied": 9839}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 23762, "stored0": 3802, "peak": 9470, "copied": 8392}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 23012, "stored0": 3899, "peak": 8576, "copied": 7334}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 16965, "stored0": 3923, "peak": 8431, "copied": 6969}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 1, "below5": 6234, "stored0": 3778, "peak": 14264, "copied": 16678}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 9149, "stored0": 3745, "peak": 18078, "copied": 19219}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 4544, "stored0": 3775, "peak": 13868, "copied": 15677}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 8320, "stored0": 3781, "peak": 15177, "copied": 19669}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 1, "below5": 6976, "stored0": 3758, "peak": 16120, "copied": 15226}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 1, "below5": 6152, "stored0": 3776, "peak": 14304, "copied": 16750}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 1, "below5": 7688, "stored0": 3776, "peak": 15986, "copied": 17256}
+{"attack": "phase 2 evolve_stampede_V7+V4 R7", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 8194, "stored0": 3784, "peak": 17242, "copied": 17922}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 4, "below5": 4160, "stored0": 4611, "peak": 5451, "copied": 8888}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 3, "below5": 28302, "stored0": 3103, "peak": 3127, "copied": 668}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 2, "below5": 16131, "stored0": 4625, "peak": 5429, "copied": 8350}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 2, "below5": 22773, "stored0": 2917, "peak": 3464, "copied": 1248}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 3, "below5": 14011, "stored0": 3072, "peak": 4687, "copied": 7582}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 2958, "peak": 2958, "copied": 0}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3133, "peak": 3133, "copied": 0}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 4, "below5": 8243, "stored0": 4475, "peak": 5049, "copied": 4225}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 2, "below5": 17526, "stored0": 3797, "peak": 4188, "copied": 1136}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 17792, "stored0": 3950, "peak": 4243, "copied": 2485}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 18408, "stored0": 3809, "peak": 5369, "copied": 3212}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 2, "below5": 36152, "stored0": 3838, "peak": 4742, "copied": 2995}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 2, "below5": 35522, "stored0": 3954, "peak": 4555, "copied": 1827}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 2, "below5": 28608, "stored0": 3802, "peak": 4707, "copied": 2148}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 2, "below5": 28371, "stored0": 3899, "peak": 4883, "copied": 2096}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 18533, "stored0": 3923, "peak": 5619, "copied": 2914}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 2, "below5": 8032, "stored0": 3778, "peak": 4389, "copied": 1464}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 1, "below5": 20352, "stored0": 3745, "peak": 6021, "copied": 4292}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 1, "below5": 15568, "stored0": 3775, "peak": 4751, "copied": 2376}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 1, "below5": 17088, "stored0": 3781, "peak": 6316, "copied": 4039}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3758, "peak": 5182, "copied": 2112}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 3, "below5": 8003, "stored0": 3776, "peak": 4490, "copied": 1581}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 3, "below5": 8160, "stored0": 3776, "peak": 4803, "copied": 2550}
+{"attack": "phase 1 pct baseline #388 (lost data)", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 1, "below5": 22144, "stored0": 3784, "peak": 6001, "copied": 3356}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6+V4 R5", "seed": 920100, "lost": 0, "min_held": 3, "below5": 19893, "stored0": 4611, "peak": 8569, "copied": 12742}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6+V4 R5", "seed": 920101, "lost": 0, "min_held": 2, "below5": 27123, "stored0": 3103, "peak": 8154, "copied": 18711}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6+V4 R5", "seed": 920102, "lost": 0, "min_held": 5, "below5": 0, "stored0": 4625, "peak": 10758, "copied": 14034}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6+V4 R5", "seed": 920103, "lost": 0, "min_held": 4, "below5": 2048, "stored0": 2917, "peak": 10483, "copied": 13916}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6+V4 R5", "seed": 920104, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3072, "peak": 7853, "copied": 14724}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6+V4 R5", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 2958, "peak": 8662, "copied": 17229}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6+V4 R5", "seed": 920106, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3133, "peak": 7136, "copied": 5004}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6+V4 R5", "seed": 920107, "lost": 0, "min_held": 4, "below5": 4386, "stored0": 4475, "peak": 8827, "copied": 14698}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V7+V4 R7", "seed": 920100, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3797, "peak": 7697, "copied": 4604}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V7+V4 R7", "seed": 920101, "lost": 0, "min_held": 2, "below5": 28892, "stored0": 3950, "peak": 7028, "copied": 4304}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V7+V4 R7", "seed": 920102, "lost": 0, "min_held": 2, "below5": 13591, "stored0": 3809, "peak": 8219, "copied": 5986}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V7+V4 R7", "seed": 920103, "lost": 0, "min_held": 3, "below5": 15034, "stored0": 3838, "peak": 7245, "copied": 4048}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V7+V4 R7", "seed": 920104, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3954, "peak": 8056, "copied": 4358}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V7+V4 R7", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3802, "peak": 7609, "copied": 4007}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V7+V4 R7", "seed": 920106, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3899, "peak": 7455, "copied": 4348}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V7+V4 R7", "seed": 920107, "lost": 0, "min_held": 2, "below5": 26744, "stored0": 3923, "peak": 7715, "copied": 5152}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6r+V4 R7", "seed": 920100, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3778, "peak": 15770, "copied": 14488}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6r+V4 R7", "seed": 920101, "lost": 0, "min_held": 2, "below5": 16187, "stored0": 3745, "peak": 16610, "copied": 15080}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6r+V4 R7", "seed": 920102, "lost": 0, "min_held": 4, "below5": 5608, "stored0": 3775, "peak": 16500, "copied": 13813}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6r+V4 R7", "seed": 920103, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3781, "peak": 14715, "copied": 11734}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6r+V4 R7", "seed": 920104, "lost": 0, "min_held": 7, "below5": 0, "stored0": 3758, "peak": 14759, "copied": 11001}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6r+V4 R7", "seed": 920105, "lost": 0, "min_held": 5, "below5": 0, "stored0": 3776, "peak": 15035, "copied": 14583}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6r+V4 R7", "seed": 920106, "lost": 0, "min_held": 6, "below5": 0, "stored0": 3776, "peak": 16840, "copied": 14080}
+{"attack": "phase 1 pct baseline #395 (lost data)", "rule": "V6r+V4 R7", "seed": 920107, "lost": 0, "min_held": 4, "below5": 4424, "stored0": 3784, "peak": 16564, "copied": 15804}

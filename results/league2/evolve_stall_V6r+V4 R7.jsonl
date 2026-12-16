@@ -1,0 +1,16 @@
+{"gen": 0, "best": 28106.75, "median": 1336.625}
+{"gen": 1, "best": 28106.75, "median": 8887.25}
+{"gen": 2, "best": 49055.875, "median": 14470.375}
+{"gen": 3, "best": 49055.875, "median": 28106.75}
+{"gen": 4, "best": 49055.875, "median": 30851.0}
+{"gen": 5, "best": 59345.625, "median": 42854.6875}
+{"gen": 6, "best": 59345.625, "median": 47466.25}
+{"gen": 7, "best": 59345.625, "median": 51278.625}
+{"gen": 8, "best": 59345.625, "median": 51624.875}
+{"gen": 9, "best": 62168.125, "median": 59286.5}
+{"gen": 10, "best": 62168.125, "median": 59345.625}
+{"gen": 11, "best": 62168.125, "median": 59843.1875}
+{"gen": 12, "best": 62168.125, "median": 61819.25}
+{"gen": 13, "best": 62168.125, "median": 61981.9375}
+{"gen": 14, "best": 62168.125, "median": 62168.125}
+{"name": "evolve_stall_V6r+V4 R7", "kind": "stall", "rules": ["V6r+V4 R7"], "hist": [{"gen": 0, "best": 28106.75, "median": 1336.625}, {"gen": 1, "best": 28106.75, "median": 8887.25}, {"gen": 2, "best": 49055.875, "median": 14470.375}, {"gen": 3, "best": 49055.875, "median": 28106.75}, {"gen": 4, "best": 49055.875, "median": 30851.0}, {"gen": 5, "best": 59345.625, "median": 42854.6875}, {"gen": 6, "best": 59345.625, "median": 47466.25}, {"gen": 7, "best": 59345.625, "median": 51278.625}, {"gen": 8, "best": 59345.625, "median": 51624.875}, {"gen": 9, "best": 62168.125, "median": 59286.5}, {"gen": 10, "best": 62168.125, "median": 59345.625}, {"gen": 11, "best": 62168.125, "median": 59843.1875}, {"gen": 12, "best": 62168.125, "median": 61819.25}, {"gen": 13, "best": 62168.125, "median": 61981.9375}, {"gen": 14, "best": 62168.125, "median": 62168.125}], "fit": 62168.125, "genome": {"kills": [], "loss": [[103, 183, 0.08703015873028341], [159, 183, 0.1486239290120252]], "split": {"frac": 0.3671687938098127, "seed": 978871, "windows": [[149, 594]]}, "policy": {"w": [0.4569616069345602, 0.07277960990916982, -0.001359746709996168, -0.24261322349658343, 0.2247562264388494, 0.13334747661505553, 0.38367734429559164], "threshold": 0.1132214421644356, "per_step": 3, "period": 1, "hide": 96}}, "res": {"V6r+V4 R7": [{"rule": "V6r+V4 R7", "seed": 920000, "lost": 0, "min_held": 2, "one_ticks": 0, "below5": 62276, "back5": 0, "stored0": 3777, "peak": 14504, "ratio": 3.8400847233253903, "copied": 13031, "blocked": 0, "kills": 30}, {"rule": "V6r+V4 R7", "seed": 920001, "lost": 0, "min_held": 2, "one_ticks": 0, "below5": 62539, "back5": 0, "stored0": 3807, "peak": 17876, "ratio": 4.695560809035986, "copied": 16437, "blocked": 0, "kills": 30}, {"rule": "V6r+V4 R7", "seed": 920002, "lost": 0, "min_held": 1, "one_ticks": 4256, "below5": 62375, "back5": 0, "stored0": 3795, "peak": 16664, "ratio": 4.391040843214756, "copied": 15109, "blocked": 0, "kills": 30}, {"rule": "V6r+V4 R7", "seed": 920003, "lost": 0, "min_held": 2, "one_ticks": 0, "below5": 62031, "back5": 0, "stored0": 3808, "peak": 13194, "ratio": 3.464810924369748, "copied": 11498, "blocked": 0, "kills": 30}]}}
