@@ -339,6 +339,50 @@ at least about 1.8× during an even split. In one run per rule a sector ended
 one copy short while counted at target (the counting lag explained above; this test wrote data without publishing it).
 Three runs per rule is a small sample.
 
+**Attacks: the exploiter league, then the real code.** An automated
+attacker ([docs/EXPLOITER_LEAGUE.md](docs/EXPLOITER_LEAGUE.md)) searched the
+simulator for kill-and-delay schedules that make a rule lose data, within
+fair limits (it may never kill the last copy itself). Its strongest pattern:
+kill most holders of one region at once, while shrinks are in progress, and
+hide the deaths for longer than the shrink wait. The last true holder then
+shrinks away on a stale picture.
+
+- **In the simulator it worked against all three rules** (V6+V4 and V6r+V4
+  most, V7+V4 once in the random-wait runs:
+  [results/league.md](results/league.md),
+  [results/league2.md](results/league2.md),
+  [results/jitter.md](results/jitter.md)). A longer or random shrink wait
+  reduced it but did not close it.
+- **The simulator lacked a rule the real code has:** a shrink counts only
+  holders heard from within the current wait (`require_recent_contact`, on
+  by default since October). With that rule added to the simulator, losing
+  runs under the archived attacks fell from 14 to 5 for V6+V4, from 3 to 1
+  for V6r+V4 and from 1 to 0 for V7+V4
+  ([results/recent.md](results/recent.md)). Most of the remaining cases are
+  a death within one wait of the last contact, which nothing can tell from
+  a slow node.
+- **On the real code the attack did no harm** (50 nodes; wave 1 kills 20% at
+  random; wave 2 kills 30% clustered around one region the moment 5 or more
+  shrinks are in progress, with the deaths hidden; `SCALE_KILL2_*` in
+  `sharding_scale.rs`):
+
+| 3 runs per rule, deaths hidden 90 s then revealed | V6+V4 (R = 5) | V7+V4 (R = 6) | V6r+V4 (R = 6) | V6r+V4, recent-contact off |
+|---|---|---|---|---|
+| shrinks in progress when wave 2 hit | 10–16 | 2–11 | 11–26 | 23 |
+| sectors left with no live holder | 0 | 0 | 0 | **217** |
+| back at target after the reveal | 3–10 s | 11–16 s | 6–10 s | 9 s |
+| data lost | none | none | none | none on disk; 12 sectors ended a copy short while counted at target |
+
+With the deaths hidden to the end of the run (a second batch, same design),
+no rule shrank on the dead holders and none lost data; the control left
+123 sectors with no live holder. No rule recovered in that batch, because
+growth waits until a death is detected. So the attack's weakness is real in
+the simulator but blocked on the code by the recent-contact rule, for all
+three rules, and the control shows that rule is what blocks it. The
+defending side, a settings search that only accepts gains that lose no
+data and make no cost worse, is designed in
+[docs/TUNING_LEAGUE.md](docs/TUNING_LEAGUE.md).
+
 ### V6r+V4: grow only for real gaps
 
 **Why it exists.** Under V6+V4, the storage pile-up on a few nodes comes from
@@ -457,6 +501,7 @@ on the fork.
 | It holds on a real network stack | Node-death storms over kitsune2's in-memory and iroh transports, 8–32 nodes: no sector ever left without a holder. The staggered cascade forced on the real code: the old rule (V3) loses a copy, V6 does not |
 | It holds under churn | One hour of random kills, joins and stale views: 210 kills, 1,630 shrinks, no failure ([§11](results/rust_fork_v6.md)) |
 | It holds when deaths go unnoticed | With deaths never detected, the rule without the recent-contact check fails on every seed; with it, none does ([§12](results/rust_fork_v6.md)) |
+| It holds against a targeted attack | The simulator's strongest attack (clustered deaths, hidden, timed to land while shrinks are in progress), replayed on the code: no sector left without a holder for any rule, against 217 with the recent-contact check off (see "Attacks" above) |
 | The tests can fail | 18 deliberately planted bugs, all caught; and a control with too short a wait fails every time ([§9](results/rust_fork_v6.md)) |
 | It does not cost much | At 200 simulated nodes: storage close to V3's, about 3× less sync traffic, and 2–8× less time below R ([results/v6_summary.md](results/v6_summary.md)) |
 
