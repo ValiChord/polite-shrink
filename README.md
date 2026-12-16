@@ -62,8 +62,11 @@ It needs R set one above the minimum, as V7+V4 does
 V6+V4 in a heavy die-off and as fast to recover, still copies well under half
 as much as V6+V4 under churn and stores about a fifth less while nodes come
 and go, but stores about 15% more when the network is calm. The verdict is
-provisional: it rests on 50-node tests, and the adversary search
-(docs/EXPLOITER_LEAGUE.md) has not been run against it. A mostly calm network
+provisional. It rests on 50-node tests; the first 100-node runs lost no data
+after a gradual join but showed uneven load for every rule (see Limits). The
+adversary search (docs/EXPLOITER_LEAGUE.md) found a weakness in simulation
+that the code's recent-contact rule blocks for all three (see "Attacks"
+below). A mostly calm network
 that is short of disk may prefer V6+V4. A network that values recovery speed above all else and has disk and
 bandwidth to spare may still prefer V6+V4.
 
@@ -478,7 +481,11 @@ what backs each claim are on one page: **[SPEC_V6.md](SPEC_V6.md)**.
   [reports/REPORT_v7.md](reports/REPORT_v7.md) and
   [results/repair_v7.md](results/repair_v7.md).
 - **V6r+V4** is the `real_only_growth` option, off by default, on branch
-  `feat/real-only-growth`, which is `feat/sharding-v6` plus that option.
+  [`feat/real-only-growth`](https://github.com/topeuph-ai/kitsune2/tree/feat/real-only-growth).
+  That branch is `feat/sharding-v6` plus this option, two fixes for the
+  counting lag, and the newer real-code tests (split, attack, and the data
+  checks in churn and die-off). It was brought
+  up to date with upstream kitsune2 in December 2026.
 
 ## Try it
 
@@ -493,6 +500,28 @@ What each test checks, and what a pass means:
 [SHARDING_V6.md](https://github.com/topeuph-ai/kitsune2/blob/feat/sharding-v6/SHARDING_V6.md)
 on the fork.
 
+The three candidates, on branch `feat/real-only-growth`. These tests run by
+hand (`--ignored`) and take 5–15 minutes each. Pick the rule with
+`CHURN_RULE=v6` or `v7` (churn) or `SCALE_RULE=default` or `v7` (die-off),
+and add `SHARDING_REAL_ONLY=1` for V6r+V4:
+
+```bash
+git clone -b feat/real-only-growth https://github.com/topeuph-ai/kitsune2.git && cd kitsune2
+T="cargo test -p kitsune2_gossip --features sharding"
+$T --test sharding_lag                                               # the counting-lag forcing tests (two nodes)
+CHURN_RULE=v6 CHURN_REPAIR=1 SHARDING_REAL_ONLY=1 CHURN_HC_PUBLISH=1 \
+  $T --test sharding_churn -- --ignored --nocapture                  # 10 min of churn, V6r+V4
+CHURN_RULE=v6 CHURN_REPAIR=1 CHURN_SPLIT_AT_S=60 CHURN_SPLIT_PCT=50 \
+  $T --test sharding_churn -- --ignored --nocapture                  # a 50/50 split, V6+V4
+SCALE_RULE=default SCALE_TARGET=6 SCALE_REPAIR=1 SHARDING_REAL_ONLY=1 SCALE_KILL_PCT=60 \
+  $T --test sharding_scale -- --ignored --nocapture                  # a 60% die-off, V6r+V4
+SCALE_RULE=default SCALE_TARGET=6 SCALE_REPAIR=1 SHARDING_REAL_ONLY=1 SCALE_KILL_PCT=20 \
+  SCALE_KILL2_PCT=30 SCALE_KILL2_MODE=cluster SCALE_KILL2_UNDETECTED=1 SCALE_KILL2_PENDING=5 \
+  SCALE_KILL2_HIDE_S=90 $T --test sharding_scale -- --ignored --nocapture   # the targeted attack
+```
+
+Every option is described at the top of each test file.
+
 ## Evidence
 
 | claim | evidence |
@@ -502,8 +531,9 @@ on the fork.
 | It holds under churn | One hour of random kills, joins and stale views: 210 kills, 1,630 shrinks, no failure ([§11](results/rust_fork_v6.md)) |
 | It holds when deaths go unnoticed | With deaths never detected, the rule without the recent-contact check fails on every seed; with it, none does ([§12](results/rust_fork_v6.md)) |
 | It holds against a targeted attack | The simulator's strongest attack (clustered deaths, hidden, timed to land while shrinks are in progress), replayed on the code: no sector left without a holder for any rule, against 217 with the recent-contact check off (see "Attacks" above) |
+| It holds on the code at 50 nodes | Churn, sudden and clustered die-offs, a 50/50 split and a targeted attack, all three candidates, every item checked against the record written: losses only at 60–70% die-offs, or before Holochain-style publishing ([TEST_LEDGER.md](TEST_LEDGER.md#the-three-candidates-on-the-real-code-novdec-2026)) |
 | The tests can fail | 18 deliberately planted bugs, all caught; and a control with too short a wait fails every time ([§9](results/rust_fork_v6.md)) |
-| It does not cost much | At 200 simulated nodes: storage close to V3's, about 3× less sync traffic, and 2–8× less time below R ([results/v6_summary.md](results/v6_summary.md)) |
+| It does not cost much | At 200 simulated nodes: storage close to V3's, about 3× less sync traffic, and 2–8× less time below R ([results/v6_summary.md](results/v6_summary.md)). On the code, under churn at 50 nodes, V6r+V4 copies about a third as much as V6+V4 and stores about a third less, for similar time below target (see "Churn" above) |
 
 Every test and its result: **[TEST_LEDGER.md](TEST_LEDGER.md)**.
 
@@ -516,8 +546,16 @@ Every test and its result: **[TEST_LEDGER.md](TEST_LEDGER.md)**.
   holder that died within the last wait, because nothing can tell "dead" from
   "slow" sooner. It never removes data; kitsune2 does not delete stored data
   when a node shrinks.
-- **Scale:** exhaustive checks stop at 6 nodes, and network tests at 32 nodes
-  on one machine. There is no wide-area test.
+- **Scale:** exhaustive checks stop at 6 nodes. The three candidates are
+  tested at 50 nodes on one machine, with first runs at 100; the iroh
+  storm tests stop at 32 nodes. There is no wide-area test.
+- **Uneven load at 100 nodes.** The rules keep every sector at R or more,
+  but nothing in them spreads the load evenly. At 50 nodes the busiest 10%
+  of nodes hold 19–37% of all copies; at 100 nodes, 60–97%, and a typical
+  node holds a single sector. This happened whether nodes joined at once or
+  ten at a time (one run per rule and start). No data was lost after a
+  gradual join, but a few nodes carry the network, and a kill that hits them
+  does more damage. Balance is not solved.
 - **The policy is not decided here.** How many copies R a network needs, and
   the tuning around it, belong to whoever knows what the network carries.
   What any policy must respect: [docs/policy-constraints.md](docs/policy-constraints.md).
@@ -527,13 +565,18 @@ Every test and its result: **[TEST_LEDGER.md](TEST_LEDGER.md)**.
 | | |
 |---|---|
 | [SPEC_V6.md](SPEC_V6.md) | the rule, assumptions and guarantees on one page |
-| [TEST_LEDGER.md](TEST_LEDGER.md) | every test and its result |
-| [results/](results/) | measured results; [rust_fork_v6.md](results/rust_fork_v6.md) covers the Rust implementation |
-| [reports/](reports/) | the full write-ups; [REPORT_stale_views.md](reports/REPORT_stale_views.md) explains how V6 was reached |
-| [spec/](spec/) | the TLA+ specifications and the Python model checkers |
-| [sim/](sim/) | the Python simulator ([`polite_shrink.py`](sim/polite_shrink.py)) and every study script. Run them from the top folder, e.g. `python sim/run_experiments.py` |
+| [TEST_LEDGER.md](TEST_LEDGER.md) | every test and its result, up to October 2026; the December real-code tests are in the sections above |
+| [results/](results/) | measured results; [rust_fork_v6.md](results/rust_fork_v6.md) covers the Rust implementation, [repair_v7.md](results/repair_v7.md) the V4 repair, and the exploiter league is in [league.md](results/league.md), [league2.md](results/league2.md), [jitter.md](results/jitter.md) and [recent.md](results/recent.md) |
+| [reports/](reports/) | the full write-ups: how V6 was reached ([REPORT_stale_views.md](reports/REPORT_stale_views.md)), V7 and splits ([REPORT_v7.md](reports/REPORT_v7.md)), carrying the shrink intent in the agent info ([REPORT_agentinfo_encoding.md](reports/REPORT_agentinfo_encoding.md)), mixed-version rollout ([REPORT_rolling_upgrade.md](reports/REPORT_rolling_upgrade.md)), where losses come from ([REPORT_mz_decomposition.md](reports/REPORT_mz_decomposition.md)), and the first two study stages ([stage 1](reports/REPORT_stage1.md), [stage 3](reports/REPORT_stage3.md)) |
+| [spec/](spec/) | the TLA+ specifications and the Python model checkers; [spec/v7/](spec/v7/) holds the floor-and-ceiling (V7) specs |
+| [sim/](sim/) | the Python simulator ([`polite_shrink.py`](sim/polite_shrink.py)), the three-candidate simulator ([`three_rules.py`](sim/three_rules.py)), the exploiter league ([`league.py`](sim/league.py), [`league2.py`](sim/league2.py), [`jitter.py`](sim/jitter.py), [`recent.py`](sim/recent.py)) and every study script. Run them from the top folder, e.g. `python sim/run_experiments.py`; pinned versions in [requirements.txt](requirements.txt) |
 | [wind_tunnel/](wind_tunnel/) | measurements of the earlier V3 port over real iroh transport |
-| [docs/](docs/) | the idea in one page ([CORE_IDEA.md](docs/CORE_IDEA.md)), how claims are graded ([METHOD.md](docs/METHOD.md)), [related work](docs/RELATED_WORK.md), [how to reproduce](docs/REPRODUCE.md), and the [history and full record](docs/history.md) |
+| [docs/](docs/) | the idea in one page ([CORE_IDEA.md](docs/CORE_IDEA.md)); how claims are graded ([METHOD.md](docs/METHOD.md)); [how to reproduce](docs/REPRODUCE.md); the [history and full record](docs/history.md); what any policy must respect ([policy-constraints.md](docs/policy-constraints.md)); the designs for the [exploiter league](docs/EXPLOITER_LEAGUE.md) and the [tuning league](docs/TUNING_LEAGUE.md); [related work](docs/RELATED_WORK.md) and a [statistics reading](docs/RELATED_regularisation.md); the screen of other fields' mathematics ([cross_field_scan/](docs/cross_field_scan/SUMMARY.md)); upstream tracking ([PROVENANCE.md](docs/PROVENANCE.md)); naming notes ([NAMING.md](docs/NAMING.md)); and the original V3 port design ([kitsune2_port_design.md](docs/kitsune2_port_design.md), historical) |
+| **The Rust code** | not here: on the kitsune2 fork, branch [`feat/sharding-v6`](https://github.com/topeuph-ai/kitsune2/tree/feat/sharding-v6) (V6, V7, V4) and [`feat/real-only-growth`](https://github.com/topeuph-ai/kitsune2/tree/feat/real-only-growth) (all three candidates, the counting-lag fixes, and the newer split, attack and data-check tests). What each test checks: [SHARDING_V6.md](https://github.com/topeuph-ai/kitsune2/blob/feat/real-only-growth/SHARDING_V6.md) |
+
+`REPORT_stage3.md`, `bee_radius_sim.py` and `verified_coverage_sim.py` at the
+top level are pointers left by the October 2026 reorganisation, so that old
+links still work.
 
 ## Background
 

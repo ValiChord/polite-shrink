@@ -156,6 +156,33 @@ is an operating regime.
 | **Rust, chaos soak** | 1 h, coordinated growth on: 193 kills, 195 joins, 237 staleness changes | **no range below target, none without a holder**, back to target at the end; controls with recent contact off fail on every seed |
 | **Rust, planted bugs** | 21 hand-written V7 mutants | 12 caught at first, none of the rest unsafe; after new unit tests **20 of 21**. Survivor: no withdrawal on a grow stand-down (a delay of one wait) |
 
+## The three candidates on the real code (Nov–Dec 2026)
+
+V6+V4, V7+V4 and V6r+V4 on the kitsune2 fork, branch
+[`feat/real-only-growth`](https://github.com/topeuph-ai/kitsune2/tree/feat/real-only-growth),
+50 nodes unless stated, every item written checked against the record. Full
+tables: the [README](README.md#the-three-candidates-v6v4-v7v4-and-v6rv4).
+
+| Test | What it does | Result |
+|---|---|---|
+| **Churn** | 10 minutes of nodes leaving and returning; 5–20 seeds per rule | **V6r+V4 copies about a third as much as V6+V4** and stores about a third less; time below target close (1,950 against 1,540 sector-s over 20 runs); V7+V4 about 4× slower back to target. 1 item lost in 16 V6+V4 runs, none in 15 V6r+V4 or 5 V7+V4 |
+| **Churn, Holochain-style publishing** | new items pushed to their holders on writing, as Holochain does | **no item lost, by any rule**; the likely cause of the one earlier loss (an author dropping the only copy before anyone fetched it) is closed by publishing |
+| **The counting lag** | sectors counted at target while one claimer lacked the newest data | four causes, each forced with two nodes ([`sharding_lag.rs`](https://github.com/topeuph-ai/kitsune2/blob/feat/real-only-growth/crates/gossip/tests/sharding_lag.rs)); two fixed on the fork (bookmark race, dropped fetch), one closed by publishing, one left as a design choice |
+| **Lost network** | nodes lose their network instead of sleeping, so marks pile up both ways | without the fix, gossip stalls until marks expire (up to 20 min); with `recheck_marked_interval_ms`, storage and time below target recover; V6r+V4's items lost 11 → **0** |
+| **Sudden die-off** | 40%, 60% and 70% killed at once, with and without the spare copy (R one higher) | at the same R, V6r+V4 and V7+V4 are as fragile as each other and more than V6+V4; **with the spare copy all three are about equally fragile**; V6r+V4 and V6+V4 back to target in 5–10 s, V7+V4 15–20 s. Every rule sometimes loses new data at 70%, as expected at that R |
+| **Clustered die-off** | 20 of 50 killed around one region; 4 runs per rule | **no data lost by any rule**; back to target V6r+V4 5–12 s, V6+V4 6–13 s; V7+V4 23 s, 44 s, and **once never** (half the ring stayed below target for 5 minutes) |
+| **Network split** | cut into two halves of 25 for 2 minutes, then healed; 3 seeds | **no data lost**; V6r+V4 least time below target (4,037 sector-s, against 4,530 for V6+V4 and 10,386 for V7+V4); peaks 2.44× / 2.48× / 2.21× |
+| **Targeted attack** | the exploiter league's best attack replayed: 20% killed, then 30% clustered, the moment 5+ shrinks are in progress, deaths hidden (to the end, or for 90 s) | **no sector left without a live holder, no data lost, for any rule**; back at target 3–16 s after the reveal. Control with recent contact off: **217 sectors with no live holder** |
+| **100 nodes** | 60% die-off after the network settles; all joining at once, then joining 10 at a time | no data lost after a gradual join; one all-at-once V6r+V4 run drew a bad kill and lost 28 new items. **The layout is lopsided at 100 nodes**: a typical node holds 1 sector, and the busiest 10% hold 60–97% (19–37% at 50 nodes). One run per rule and start |
+
+## The exploiter league, in simulation (Dec 2026)
+
+| Test | What it does | Result |
+|---|---|---|
+| **Learned attacks** | an attacker searches kill, delay, message-loss and split schedules within fair limits (it may not kill a last copy itself), against each rule and all three at once | **found losses for all three rules**: hide clustered deaths for longer than the shrink wait. The simple baseline found it too ([results/league.md](results/league.md), [league2.md](results/league2.md)) |
+| **Longer or random waits** | the same attacks with the shrink wait longer, or random | fewer losing runs, but the hole stays open; V7+V4 lost once at the standard wait ([results/jitter.md](results/jitter.md)) |
+| **The recent-contact rule, added to the simulator** | a shrink counts only holders heard from within the wait, as the real code does | losing runs under the archived attacks: V6+V4 14 → 5, V6r+V4 3 → 1, V7+V4 1 → 0; what remains is a death within one wait of the last contact ([results/recent.md](results/recent.md)) |
+
 ## What we don't claim
 
 These are simulation and kitsune2-substrate measurements on one machine — not a
