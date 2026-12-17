@@ -46,7 +46,7 @@ its priorities.
 |---|---|---|---|
 | **Strengths** | Stores more than the target (about 7–8 copies per range at R = 5 in simulation), so a sudden die-off rarely takes every copy of a range at once: no data lost in 24 runs of a 30% storm (though a range fell to 2 copies), and 2 of 120 runs of a 40% die-off lost data, one of them because survivors shrank on an out-of-date picture ([results/scaling_loss_check.md](results/scaling_loss_check.md)). Probably the fastest back to target under churn on the code (below). Settles better after a network split heals. The V6 decision code has an exhaustive model check in Rust. | In simulation it transfers under a fifth as much data as V6+V4 (7–18%). At R = 5 it stores about 80% as much (5.6–5.9 copies per range); with the spare copy it needs (R = 6), storage is about the same as V6+V4 (6.6–6.8 copies). Spreads storage more evenly in simulation: after start-up the busiest 10% of nodes hold 35% of the data, against 92% under V6+V4. Lowest storage peaks during trouble, in simulation and on the code. Faster start-up. | On the code it has never come last on any measure in churn, die-off or a network split. It copies about a third as much as V6+V4 under churn and stores about the same as V7+V4. It was the fastest back to target after a 40% die-off and after a network split, with storage peaks within about 10% of V7+V4's. Under churn it spends far less time below target than V7+V4. No pile-up on a few nodes in calm periods (busiest 10% hold about 30% in simulation). No data lost in any run on the code. |
 | **Weaknesses** | Its safety margin comes from storing more than R (7–8 copies per range against a target of 5), and the margin is not something you set. Storage piles up on a few nodes: the busiest 10% hold about 92% of the data in simulation, and the share grows with network size (32% at 12 nodes, 91% at 400; [results/scaling_v6v7.md](results/scaling_v6v7.md)); when a die-off does lose data it loses far more (157 vs 13 sectors per loss in simulation). A die-off within a node's view delay can lead survivors to shrink on an out-of-date picture (1 of 120 runs lost data that way). Copies about three times as much as V6r+V4 under churn and stores about half as much again. The only candidate to lose an item on the code (1 in 16 churn runs, cause unknown). | Lean storage means a die-off can kill every copy of a range at once: at R = 5 in simulation, 2 of 24 runs of a 30% storm and 8 of 120 runs of a 40% die-off lost data, all at the moment of the kill. So it needs R set one above the minimum (no loss in 24 runs at R = 6, which still allows a true rate up to about 14%). About 3–4× the time below target of the others under churn on the code, and slowest back to target after a die-off or a split. No exhaustive model check of its decision code in Rust. | The newest: days of testing on the code, against weeks for the others. In simulation every node that sees a real gap grows at once, so storage about doubled during trouble at 200 nodes; at 50 nodes on the code that did not happen, but larger networks are untested. Its storage is as lean as V7+V4's, so like V7+V4 it needs a spare copy (R one above the minimum): in heavy die-offs on the code at R = 5 its layout was about as fragile as V7+V4's (below). With the spare copy (R = 6) it is about as sturdy as V6+V4 at R = 5, but stores about 15% more than V6+V4 when the network is calm. Under churn on the code V6+V4 is probably faster back to target (about 1.3× over 20 runs, 2–3× in the two latest batches; batches vary a lot). Safe only with V6's re-check: on the older rule it lost the last copy. Not yet faced the adversary search. |
-| **On the fork** | V6 is the default; turn on `expanding_repair` for V4 | turn on `coordinated_growth` and `expanding_repair` | turn on `real_only_growth` and `expanding_repair` (branch `feat/real-only-growth`) |
+| **On the fork** | V6 is the default; turn on `expanding_repair` for V4 | turn on `coordinated_growth` and `expanding_repair` | turn on `real_only_growth` and `expanding_repair`, and set `share_floor` to 0.7 for even load (branch `feat/real-only-growth`) |
 
 **Overall, V6r+V4 looks like the best compromise of the three**, on present
 evidence. V6+V4 buys a little more speed under churn with about three times
@@ -62,8 +62,10 @@ It needs R set one above the minimum, as V7+V4 does
 V6+V4 in a heavy die-off and as fast to recover, still copies well under half
 as much as V6+V4 under churn and stores about a fifth less while nodes come
 and go, but stores about 15% more when the network is calm. The verdict is
-provisional. It rests on 50-node tests; the first 100-node runs lost no data
-after a gradual join but showed uneven load for every rule (see Limits). The
+provisional. It rests mostly on 50-node tests. At 100 nodes every rule
+piled the load onto a few nodes; a fair-share floor (`share_floor` 0.7)
+fixes that on the code, and V6r+V4 with the floor lost nothing in four
+100-node die-offs (see "The fair-share floor" below). The
 adversary search (docs/EXPLOITER_LEAGUE.md) found a weakness in simulation
 that the code's recent-contact rule blocks for all three (see "Attacks"
 below). A mostly calm network
@@ -448,6 +450,84 @@ die-off on the code" and "Network split on the code" above).
 **Open for all three:** a node that sees no peers holds everything; copying sometimes stalls; starting from zero storage and runs over 50 nodes on the
 code are not yet tested.
 
+### The fair-share floor: even load, and what it costs in a die-off
+
+**The problem.** At 100 nodes on the code, every rule ended with a few nodes
+holding almost everything: the busiest 10% held 60–97% of all copies and a
+typical node held one sector. A per-node trace (V6r+V4, all nodes starting
+full) showed why. It was not lag: every node's lag estimate sat at the test's
+2-second cap. It was shrink races. Nodes that won their first races kept
+halving, nine times, from the whole ring to one sector (86 nodes; about 2
+of 11 attempts cancelled). Nodes that kept losing (6–9 of 9–10 attempts
+cancelled) started later and were left wide; three even grew back to the
+full ring when the small nodes had pushed coverage down to R. Nothing in the
+rules stops a node shrinking far below its fair share.
+
+**The floor.** `share_floor` (fork, off by default): an agent does not
+announce a shrink if its arc afterwards would be smaller than
+`share_floor × ring × R / visible agents`. It only ever stops a shrink, so it
+cannot reduce copies. Use **0.7**, not 1: arcs come in powers of two, and a
+floor of 1 holds every node one size up whenever the fair share sits just
+above a power of two (at R = 7 and 100 nodes, storage nearly doubled:
+3,800 → 6,450 in simulation). 0.7 lets a node settle at the power of two
+nearest its share; at R = 5 and 6 it gives the same result as 1.
+
+On the code, 100 nodes, all starting full, then a 60% die-off:
+
+| | floor | busiest 10% | typical node | stored | grows | real 60% kill |
+|---|---|---|---|---|---|---|
+| V6r+V4 (R = 6) | off | 89–94% | 1 sector | 3,330 | 11 | 28 new items lost in one run of two |
+| V6r+V4 (R = 6) | 1.0 | 27% | 32 | 3,970 | 0 | nothing lost, back at R in 6 s |
+| V6r+V4 (R = 6) | 0.7, four runs | 27–34% | 32 | 3,970–4,380 | 0 | nothing lost in any, back at R in 6 s |
+| V6+V4 (R = 5) | off | 76% | 1 | 3,030 | — | nothing lost |
+| V6+V4 (R = 5) | 1.0 | 27% | 32 | 3,940 | 0 | 3 new items lost |
+
+In simulation ([results/share_floor_07.md](results/share_floor_07.md)) the
+floor also cuts V6+V4's copying sharply (13,000 → 900 at 200 nodes, its
+pile-up gone) and, for both rules, the time below target and the storage peak
+after a hidden die-off and under churn. No data was lost in any simulated
+run. The split was not covered.
+
+**What it costs: the copyset effect.** In a lopsided layout every sector
+shares the same few full nodes, so a random kill only empties a sector if it
+gets all of them: rare, but then it empties most of the ring. In an even
+layout each sector has its own small group of holders, so some group losing
+all its members is more likely, but each loss is small. (Cidon et al.,
+"Copysets", USENIX ATC 2013.) Expected loss is set mainly by R and storage,
+and the floor does not raise it. Simulation, 100 nodes, 60% killed at random
+([results/copyset_risk_07.md](results/copyset_risk_07.md)):
+
+| | floor | chance some sector is emptied | sectors emptied when it happens | expected sectors lost |
+|---|---|---|---|---|
+| V6+V4 (R = 5) | off | 9% | 228 | 19.5 |
+| V6+V4 (R = 5) | 0.7 | 43% | 41 | 17.6 |
+| V6r+V4 (R = 6) | off | 49% | 37 | 17.8 |
+| V6r+V4 (R = 6) | 0.7 | 35% | 39 | 13.7 |
+
+With even load and arcs that must be contiguous, the number of distinct
+holder groups cannot fall much below N / R, and power-of-two blocks already
+come close. So "even load" and "rare losses" cannot both be had from the
+layout alone. Which matters more depends on the data: a frequent small loss
+may be worse than a rare large one.
+
+**Pinned nodes.** A few nodes set to `pinned` (always hold the full ring)
+are shared by every sector, like the full nodes of a lopsided layout. In
+simulation (floor 0.7, 100 nodes, 60% killed;
+[results/pinned_risk.md](results/pinned_risk.md)), V6r+V4 at R = 6:
+
+| pinned nodes | stored | chance some sector is emptied, pinned can die | expected loss | pinned survive |
+|---|---|---|---|---|
+| 0 | 3,750 | 35% | 13.7 | — |
+| 2 | 4,290 | 20% | 9.0 | 0% |
+| 3 | 4,700 | 14% | 6.4 | 0% |
+| 5 | 5,610 | 5% | 2.7 | 0% |
+
+Each pinned node costs about one full copy. If pinned nodes fail like any
+other, two of them are worth about the same as raising R by one (R = 7 with
+the floor: 4,150 stored, 22%, 8.2). They are a real gain only when they are
+more reliable or kept elsewhere: then a mass die-off of ordinary nodes
+cannot empty any sector. That is a deployment choice, not a protocol change.
+
 ## The rule: V6, "patient lowest"
 
 1. **Announce** that you intend to drop a range, unless a lower-ID node is
@@ -533,6 +613,7 @@ Every option is described at the top of each test file.
 | It holds against a targeted attack | The simulator's strongest attack (clustered deaths, hidden, timed to land while shrinks are in progress), replayed on the code: no sector left without a holder for any rule, against 217 with the recent-contact check off (see "Attacks" above) |
 | It holds on the code at 50 nodes | Churn, sudden and clustered die-offs, a 50/50 split and a targeted attack, all three candidates, every item checked against the record written: losses only at 60–70% die-offs, or before Holochain-style publishing ([TEST_LEDGER.md](TEST_LEDGER.md#the-three-candidates-on-the-real-code-novdec-2026)) |
 | The tests can fail | 18 deliberately planted bugs, all caught; and a control with too short a wait fails every time ([§9](results/rust_fork_v6.md)) |
+| Load stays even at 100 nodes | With the fair-share floor (0.7), V6r+V4 on the code: busiest 10% hold 27–34% (89–94% without), a typical node 32 sectors (1 without), no grows, and no data lost in four 60% die-offs, back at target in 6 s (see "The fair-share floor" below) |
 | It does not cost much | At 200 simulated nodes: storage close to V3's, about 3× less sync traffic, and 2–8× less time below R ([results/v6_summary.md](results/v6_summary.md)). On the code, under churn at 50 nodes, V6r+V4 copies about a third as much as V6+V4 and stores about a third less, for similar time below target (see "Churn" above) |
 
 Every test and its result: **[TEST_LEDGER.md](TEST_LEDGER.md)**.
@@ -549,13 +630,13 @@ Every test and its result: **[TEST_LEDGER.md](TEST_LEDGER.md)**.
 - **Scale:** exhaustive checks stop at 6 nodes. The three candidates are
   tested at 50 nodes on one machine, with first runs at 100; the iroh
   storm tests stop at 32 nodes. There is no wide-area test.
-- **Uneven load at 100 nodes.** The rules keep every sector at R or more,
-  but nothing in them spreads the load evenly. At 50 nodes the busiest 10%
-  of nodes hold 19–37% of all copies; at 100 nodes, 60–97%, and a typical
-  node holds a single sector. This happened whether nodes joined at once or
-  ten at a time (one run per rule and start). No data was lost after a
-  gradual join, but a few nodes carry the network, and a kill that hits them
-  does more damage. Balance is not solved.
+- **Even load needs the fair-share floor, and has a price.** Without it, at
+  100 nodes the busiest 10% of nodes hold 60–97% of all copies. With
+  `share_floor` 0.7 they hold 27–34% on the code. Even load makes a mass
+  die-off more likely to empty some sector, though it empties far fewer and
+  the expected loss does not rise (see "The fair-share floor"). The floor is
+  tested at 100 nodes on the code (four runs of V6r+V4, one of V6+V4) and up
+  to 200 in simulation; not under churn or a split on the code.
 - **The policy is not decided here.** How many copies R a network needs, and
   the tuning around it, belong to whoever knows what the network carries.
   What any policy must respect: [docs/policy-constraints.md](docs/policy-constraints.md).
