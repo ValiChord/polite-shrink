@@ -33,9 +33,9 @@ from fly_vs_v7 import ALONG
 import three_rules as tr
 from repair_v7 import top_share
 
-FRACS = (0.0, 0.5, 1.0)
+FRACS = tuple(float(x) for x in os.environ.get("FLOOR_FRACS", "0,0.5,1").split(","))
 BAL_T = 2400
-OUT = os.path.join(os.path.dirname(__file__), "..", "results", "share_floor.md")
+OUT = os.path.join(os.path.dirname(__file__), "..", "results", os.environ.get("FLOOR_OUT", "share_floor") + ".md")
 
 
 class FloorTri(tr.TriSim):

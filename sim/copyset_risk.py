@@ -30,6 +30,7 @@ from repair_v7 import top_share
 import share_floor as sf
 
 T = 2400
+FRACS = tuple(float(x) for x in os.environ.get("FLOOR_FRACS", "0,1").split(","))
 KILLS = (0.3, 0.5, 0.6, 0.7)
 CONFIGS = {  # name: (kind, R)
     "V6+V4 R5": ("v6", 5),
@@ -37,7 +38,7 @@ CONFIGS = {  # name: (kind, R)
     "V6r+V4 R6": ("real", 6),
     "V6r+V4 R7": ("real", 7),
 }
-OUT = os.path.join(os.path.dirname(__file__), "..", "results", "copyset_risk.md")
+OUT = os.path.join(os.path.dirname(__file__), "..", "results", os.environ.get("FLOOR_OUT", "copyset_risk") + ".md")
 
 
 def layout(args):
@@ -84,7 +85,7 @@ def main():
     ap.add_argument("--procs", type=int, default=2)
     ap.add_argument("--draws", type=int, default=5000)
     a = ap.parse_args()
-    jobs = [(fr, n, name, s) for fr in (0.0, 1.0) for n in (50, 100, 200)
+    jobs = [(fr, n, name, s) for fr in FRACS for n in (50, 100, 200)
             for name in CONFIGS for s in range(1, a.seeds + 1)]
     with Pool(a.procs) as p:
         lays = p.map(layout, jobs)
@@ -100,7 +101,7 @@ def main():
          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for n in (50, 100, 200):
         for name, (_k, r) in CONFIGS.items():
-            for fr in (0.0, 1.0):
+            for fr in FRACS:
                 c = [x for x in lays if x["n"] == n and x["name"] == name
                      and x["frac"] == fr]
                 cs = np.mean([len({tuple(np.nonzero(x["m"][:, j])[0])
@@ -112,7 +113,7 @@ def main():
                     sz = np.mean([q[1] for q in rs if q[0] > 0] or [0])
                     ex = np.mean([q[2] for q in rs])
                     form = 1 - (1 - f ** r) ** (n / r)
-                    L.append(f"| {n} | {name} | {'on' if fr else 'off'} | "
+                    L.append(f"| {n} | {name} | {fr:g} | "
                              f"{100*np.mean([x['top'] for x in c]):.0f}% | "
                              f"{np.mean([x['stored'] for x in c]):,.0f} | "
                              f"{cs:.0f} | {int(f*100)}% | {100*pa:.1f}% | "
